@@ -41,7 +41,7 @@ function calcSimple(){const P=num('siP'),R=num('siR'),T=num('siT');fail('siErr',
 function calcGoal(){const goal=num('goalA'),saved=num('goalS'),months=num('goalM');fail('goalErr','');if(!valid(goal,0.01,1e15)||!valid(saved,0,1e15)||!valid(months,1,1200)||!Number.isInteger(months)){fail('goalErr','Enter a positive target, valid savings amount and whole number of months (1–1200).');return}if(saved>=goal){show('goalOut',fmt(0),'You have already reached or exceeded this target.');return}const monthly=(goal-saved)/months;show('goalOut',fmt(monthly)+' / month','Estimated amount to set aside');document.getElementById('goalOut').innerHTML+='<div class="breakdown"><div><span>Remaining amount</span><b>'+fmt(goal-saved)+'</b></div><div><span>Months</span><b>'+months+'</b></div></div>'}
 const SUPABASE_URL="https://plehpypewghlkzwjscdc.supabase.co";
 const SUPABASE_KEY="sb_publishable_nbp6RR69f1EuJFLiUcX7hg_TwR1aZLY";
-let sb=null,authMode='login',chatHistory=[],activeThreadId=null;
+let sb=null,authMode='login',chatHistory=[],activeThreadId=null,activeUserId=null;
 async function initAuth(){
   try{
     const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
@@ -52,12 +52,30 @@ async function initAuth(){
 }
 function updateAccount(session){
  const logged=!!session;
+ activeUserId=logged?session.user.id:null;
  document.getElementById('loginBtn').classList.toggle('hidden',logged);
  document.getElementById('signupBtn').classList.toggle('hidden',logged);
  document.getElementById('logoutBtn').classList.toggle('hidden',!logged);
  document.getElementById('accountLabel').textContent=logged?(session.user.email||'Signed in'):'';
  if(!logged){chatHistory=[];activeThreadId=null;document.getElementById('chatLog').textContent='Sign in or create an account to start chatting with FINOX AI.';}
- else document.getElementById('chatLog').textContent='You are signed in. Ask FINOX AI a finance question.';
+ else {chatHistory=[];activeThreadId=null;document.getElementById('chatLog').textContent='Loading your saved conversation…';loadLatestConversation(session);}
+}
+async function loadLatestConversation(session){
+ try{
+  const {data:threads,error:threadError}=await sb.from('chat_threads').select('id').eq('user_id',session.user.id).order('updated_at',{ascending:false}).limit(1);
+  if(threadError)throw threadError;
+  if(activeUserId!==session.user.id)return;
+  if(!threads||!threads.length){document.getElementById('chatLog').textContent='You are signed in. Ask FINOX AI a finance question.';return;}
+  const threadId=threads[0].id;
+  const {data:messages,error:messageError}=await sb.from('chat_messages').select('role,content').eq('thread_id',threadId).eq('user_id',session.user.id).order('created_at',{ascending:true});
+  if(messageError)throw messageError;
+  if(activeUserId!==session.user.id)return;
+  activeThreadId=threadId;
+  chatHistory=(messages||[]).map(m=>({role:m.role,content:m.content}));
+  document.getElementById('chatLog').textContent=chatHistory.length?chatHistory.map(m=>(m.role==='user'?'You: ':'FINOX AI: ')+m.content).join('\\n\\n'):'You are signed in. Ask FINOX AI a finance question.';
+ }catch(e){
+  if(activeUserId===session.user.id)document.getElementById('chatLog').textContent='You are signed in. Your saved chat could not be loaded; you can still start a new conversation.';
+ }
 }
 function openAuth(mode){authMode=mode;document.getElementById('authTitle').textContent=mode==='signup'?'Create your account':'Log in';document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Log in';document.getElementById('authMessage').textContent='';document.getElementById('authDialog').classList.remove('hidden');document.getElementById('authDialog').style.display='grid';}
 function closeAuth(){document.getElementById('authDialog').classList.add('hidden');document.getElementById('authDialog').style.display='none';}
