@@ -728,13 +728,9 @@ calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
  startButton.addEventListener('click',()=>{
   if(closed)return;
   startButton.disabled=true;startButton.textContent='♪ SOUND ON — LAUNCHING';
-  // Start the continuous ambient soundtrack from this same user gesture.
-  // Keep its controls hidden so visitors cannot switch the soundtrack off.
-  const ambientToggle=document.getElementById('ambientToggle');
-  const ambientPlayer=document.getElementById('ambientPlayer');
-  if(ambientToggle)ambientToggle.click();
-  if(ambientPlayer)ambientPlayer.classList.add('hidden');
-  try{playIntroScore();}catch(e){startButton.textContent='LAUNCHING';}
+  // Start both soundtrack layers directly from the launch gesture.
+  // The ambient score has a fixed built-in level and no user controls.
+  try{if(window.startSaroxAmbient)window.startSaroxAmbient();playIntroScore();}catch(e){startButton.textContent='LAUNCHING';}
   window.setTimeout(closeIntro,5000);
  });
  // Subtle, short synthesized tap sounds; no external audio files or tracking.
@@ -757,45 +753,29 @@ calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
 })();
 </script>
 
-<div class="ambient-player" id="ambientPlayer">
- <button class="ambient-toggle" id="ambientToggle" type="button" aria-pressed="false" aria-label="Play calm background music">
-  <span class="ambient-disc" aria-hidden="true">♫</span><span id="ambientLabel">Play calm music</span>
- </button>
- <input class="ambient-volume" id="ambientVolume" type="range" min="0" max="0.18" step="0.01" value="0.07" aria-label="Music volume" title="Music volume">
-</div>
-
 <script>
-/* Original, softly evolving ambient tones generated locally with Web Audio. */
+/* Built-in SAROX ambient soundtrack: fixed level, no controls, no off switch. */
 (function(){
- const button=document.getElementById('ambientToggle'),label=document.getElementById('ambientLabel');
- const player=document.getElementById('ambientPlayer'),volume=document.getElementById('ambientVolume');
- if(!button||!window.AudioContext&&!window.webkitAudioContext)return;
- let ctx=null,master=null,voices=[],playing=false,changeTimer=null,chordIndex=0;
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return;
+ let ctx=null,master=null,voices=[],changeTimer=null,chordIndex=0,started=false;
  const chords=[[220,261.63,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]];
  function setChord(){
-  if(!ctx||!playing)return;
+  if(!ctx||!started)return;
   const chord=chords[chordIndex++%chords.length];
   voices.forEach((voice,i)=>{voice.frequency.cancelScheduledValues(ctx.currentTime);voice.frequency.setTargetAtTime(chord[i],ctx.currentTime,3.2);});
  }
- async function start(){
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  ctx=ctx||new Audio();
-  if(ctx.state==='suspended')await ctx.resume();
-  if(!master){
-   master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
-   voices=[0,1,2].map((i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=chords[0][i];gain.gain.value=[.34,.23,.16][i];osc.connect(gain);gain.connect(master);osc.start();return osc;});
-  }
-  playing=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(Number(volume.value),ctx.currentTime,2.5);
-  player.classList.add('is-playing');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Pause calm background music');label.textContent='Calm music on';
-  setChord();clearInterval(changeTimer);changeTimer=setInterval(setChord,11000);
- }
- function stop(){
-  playing=false;clearInterval(changeTimer);
-  if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,1.2);}
-  player.classList.remove('is-playing');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Play calm background music');label.textContent='Play calm music';
- }
- button.addEventListener('click',()=>{if(playing)stop();else start().catch(()=>{label.textContent='Audio unavailable';});});
- volume.addEventListener('input',()=>{if(master&&ctx&&playing)master.gain.setTargetAtTime(Number(volume.value),ctx.currentTime,.15);});
+ window.startSaroxAmbient=function(){
+  if(started)return;
+  ctx=new Audio();
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+  voices=[0,1,2].map((i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=chords[0][i];gain.gain.value=[.34,.23,.16][i];osc.connect(gain);gain.connect(master);osc.start();return osc;});
+  started=true;
+  master.gain.setTargetAtTime(.07,ctx.currentTime,2.5);
+  setChord();changeTimer=setInterval(setChord,11000);
+ };
 })();
 </script>
-</body></html>
+</script>
+</body></html></body></html>
