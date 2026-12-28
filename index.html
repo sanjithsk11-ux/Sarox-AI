@@ -325,6 +325,33 @@ button:not(:disabled):active,.tab:active,.calc-key:active{filter:brightness(1.2)
 /* Sound is locked on after the visitor's required launch gesture. */
 #ambientPlayer{display:none!important}
 .intro-start{min-width:270px}
+ 
+/* SAROX CORE — original non-human intelligence body */
+.sarox-assistant-card{position:relative;overflow:hidden}
+.sarox-assistant-top{display:flex;align-items:center;gap:24px;padding:8px 4px 24px;border-bottom:1px solid #ffffff16;margin-bottom:18px}
+.sarox-being{width:132px;height:132px;flex:0 0 132px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 24px #ff53644a)}
+.being-core{width:57px;height:57px;position:relative;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:18px 50% 18px 50%;transform:rotate(45deg);background:radial-gradient(circle at 35% 28%,#ffd1c8,#ff5364 36%,#74172f 76%);border:1px solid #ffb0b8;box-shadow:0 0 18px #ff5364,0 0 48px #ff536477,inset 0 0 16px #fff7;animation:coreHover 3.4s ease-in-out infinite}
+.being-eye{width:6px;height:13px;border-radius:9px;background:#fff4e9;box-shadow:0 0 10px #fff;transform:rotate(-45deg)}
+.being-eye.second{height:9px;opacity:.7}
+.being-pulse{position:absolute;inset:-13px;border:1px solid #ff718a88;border-radius:50%;animation:corePulse 2.4s ease-out infinite}
+.being-orbit{position:absolute;border:1px solid #ff758a88;border-radius:50%;inset:9px 1px;transform:rotate(-35deg);animation:coreOrbit 8s linear infinite}
+.orbit-b{inset:0 22px;transform:rotate(55deg);border-color:#ffb0a366;animation-direction:reverse;animation-duration:11s}
+.orbit-c{inset:19px -4px;transform:rotate(78deg);border-style:dashed;border-color:#ff536466;animation-duration:14s}
+.being-shard{position:absolute;width:9px;height:17px;background:linear-gradient(#ffd0c7,#e52f57);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);filter:drop-shadow(0 0 7px #ff5364);animation:shardDrift 4s ease-in-out infinite}
+.shard-a{top:4px;left:59px}.shard-b{right:7px;top:55px;animation-delay:-1s}.shard-c{bottom:3px;left:57px;animation-delay:-2s}.shard-d{left:5px;top:54px;animation-delay:-3s}
+.sarox-being-copy{min-width:0}.being-label,.sarox-chat-toolbar>span{font-size:10px;font-weight:900;letter-spacing:2px;color:#ff8998}
+.sarox-being-copy h3{font-size:22px;margin:5px 0;letter-spacing:1px}.being-live{font-size:9px;letter-spacing:1px;color:#ff8998;vertical-align:middle}
+.sarox-being-copy p{margin:0;color:var(--muted);font-size:13px;max-width:450px}
+.sarox-chat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sarox-prompts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.sarox-prompt{border:1px solid #854052;background:#351827;color:#ffd5db;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.sarox-prompt:hover{transform:translateY(-2px);border-color:#ff718a;background:#501b2d}
+@keyframes coreHover{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(51deg) translateY(-7px)}}
+@keyframes corePulse{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes coreOrbit{to{transform:rotate(325deg)}}
+@keyframes shardDrift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(35deg)}}
+@media(max-width:520px){.sarox-assistant-top{gap:12px}.sarox-being{width:104px;height:104px;flex-basis:104px;transform:scale(.85);margin-left:-7px}.sarox-being-copy h3{font-size:18px}.sarox-being-copy p{font-size:12px}.sarox-prompt{font-size:11px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.sarox-being *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -365,7 +392,25 @@ button:not(:disabled):active,.tab:active,.calc-key:active{filter:brightness(1.2)
  <article class="toolCard"><h3>Recent calculations</h3><p class="sub">Your recent calculations stay in this page only and are cleared when you refresh.</p><div id="stdHistory" class="calc-history"><div class="calc-empty">Your calculation history will appear here.</div></div><div class="result"><strong>Keyboard shortcuts</strong><div class="breakdown">Enter = calculate · Backspace = delete · Esc = clear<br>Use + − × ÷, brackets, %, and ^ for powers.</div></div></article>
 </div>
 </section>
-<section class="section" id="assistant"><div class="eyebrow">SAROX AI assistant</div><h2>Ask a money question.</h2><p class="sub">Sign in to use the educational AI assistant. Do not share passwords, OTPs or bank credentials.</p><div class="toolCard"><div id="chatLog" style="min-height:90px;max-height:340px;overflow:auto;color:var(--muted);white-space:pre-wrap">Sign in or create an account to start chatting with SAROX AI.</div><div style="display:flex;gap:9px;margin-top:14px"><input id="chatInput" aria-label="Your question" placeholder="Ask about budgeting, loans or finance concepts…" style="flex:1;min-width:0;background:#081725;border:1px solid #30485e;border-radius:10px;color:var(--ink);padding:12px" maxlength="4000"><button id="sendChat" class="btn" onclick="sendMessage()">Send</button></div><div id="chatError" class="error"></div></div></section>
+<section class="section" id="assistant"><div class="eyebrow">SAROX AI assistant</div><h2>Ask a money question.</h2><p class="sub">Sign in to use the educational AI assistant. Do not share passwords, OTPs or bank credentials.</p><div class="toolCard sarox-assistant-card">
+ <div class="sarox-assistant-top">
+  <div class="sarox-being" aria-label="SAROX Core, a non-human artificial intelligence entity" role="img">
+   <div class="being-orbit orbit-a"></div><div class="being-orbit orbit-b"></div><div class="being-orbit orbit-c"></div>
+   <div class="being-shard shard-a"></div><div class="being-shard shard-b"></div><div class="being-shard shard-c"></div><div class="being-shard shard-d"></div>
+   <div class="being-core"><div class="being-eye"></div><div class="being-eye second"></div><div class="being-pulse"></div></div>
+  </div>
+  <div class="sarox-being-copy"><div class="being-label">YOUR AI ENTITY</div><h3>SAROX CORE <span class="being-live">● ONLINE</span></h3><p>A non-human intelligence form. It listens, reasons and responds through its own energy core.</p></div>
+ </div>
+ <div class="sarox-chat-toolbar"><span>QUICK START</span><button class="btn ghost small" type="button" onclick="copySaroxChat()">Copy conversation</button></div>
+ <div class="sarox-prompts">
+  <button type="button" class="sarox-prompt" onclick="useSaroxPrompt('Build me a realistic monthly budget from my income and expenses.')">Build a budget</button>
+  <button type="button" class="sarox-prompt" onclick="useSaroxPrompt('Explain how to reduce my loan interest and compare repayment strategies.')">Reduce loan interest</button>
+  <button type="button" class="sarox-prompt" onclick="useSaroxPrompt('Create a step-by-step savings plan for a goal I want to reach.')">Create a savings plan</button>
+  <button type="button" class="sarox-prompt" onclick="useSaroxPrompt('Explain SIP investing risks and show a simple example.')">Understand SIPs</button>
+ </div>
+ <div id="chatLog" style="min-height:90px;max-height:340px;overflow:auto;color:var(--muted);white-space:pre-wrap">Sign in or create an account to start chatting with SAROX AI.</div>
+ <div style="display:flex;gap:9px;margin-top:14px"><input id="chatInput" aria-label="Your question" placeholder="Ask SAROX Core about budgeting, loans or finance…" style="flex:1;min-width:0;background:#081725;border:1px solid #30485e;border-radius:10px;color:var(--ink);padding:12px" maxlength="4000"><button id="sendChat" class="btn" onclick="sendMessage()">Send</button></div><div id="chatError" class="error"></div>
+</div></section>
 <section class="section" id="community"><div class="eyebrow">SAROX community</div><h2>Build your streak. Meet the community.</h2><p class="sub">Check in once each day and share your progress with SAROX members around the world.</p>
 <div class="calcGrid">
  <article class="toolCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3>🔥 Your daily streak</h3><span id="streakToday" style="font-size:12px;color:var(--muted)">Sign in to begin</span></div>
@@ -521,6 +566,19 @@ async function openAccountSettings(){document.getElementById('accountDialog').cl
 function closeAccountSettings(){document.getElementById('accountDialog').classList.add('hidden');document.getElementById('accountDialog').style.display='none';}
 async function changeAccountPassword(){const p=document.getElementById('newAccountPassword').value,c=document.getElementById('confirmAccountPassword').value,out=document.getElementById('passwordSettingsMessage');if(p.length<8){out.textContent='Use at least 8 characters.';return;}if(p!==c){out.textContent='The passwords do not match.';return;}const {error}=await sb.auth.updateUser({password:p});out.textContent=error?error.message:'Password updated successfully.';if(!error){document.getElementById('newAccountPassword').value='';document.getElementById('confirmAccountPassword').value='';}}
 async function logout(){if(sb)await sb.auth.signOut();chatHistory=[];activeThreadId=null;}
+function useSaroxPrompt(promptText){
+ const input=document.getElementById('chatInput');
+ if(!input)return;
+ input.value=promptText;
+ input.focus();
+}
+async function copySaroxChat(){
+ const log=document.getElementById('chatLog'),error=document.getElementById('chatError');
+ const content=(log?.innerText||'').trim();
+ if(!content){error.textContent='There is no conversation to copy yet.';return;}
+ try{await navigator.clipboard.writeText(content);error.textContent='Conversation copied.';}
+ catch(_){error.textContent='Copy is unavailable in this browser.';}
+}
 async function sendMessage(){
  const input=document.getElementById('chatInput'),out=document.getElementById('chatLog'),err=document.getElementById('chatError'),btn=document.getElementById('sendChat');
  const message=input.value.trim();err.textContent='';
