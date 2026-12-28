@@ -103,6 +103,43 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ambient-volume{width:76px;accent-color:#62f5bd;cursor:pointer}
 @keyframes ambientTurn{to{transform:rotate(360deg)}}
 @media(max-width:480px){.ambient-player{right:12px;bottom:12px;padding:8px 10px}.ambient-volume{width:58px}}
+
+/* SAROX crimson theme */
+:root{--mint:#ff5364;--mint2:#451923;--blue:#ff8290;--violet:#d65a72;--gold:#ffc0a8;--red:#ff8994}
+body{background:radial-gradient(ellipse at 12% 8%,#5a172455 0,transparent 32%),radial-gradient(ellipse at 92% 22%,#511b3150 0,transparent 34%),linear-gradient(145deg,#10070c,#1a0b13 55%,#10070d)}
+body:before{background-image:linear-gradient(#ff8a960b 1px,transparent 1px),linear-gradient(90deg,#ff8a960b 1px,transparent 1px)}
+.logo{background:linear-gradient(145deg,#ffc0a8,#ff5364 55%,#b91f43);box-shadow:0 0 30px #ff536444,inset 0 1px 0 #ffffffa8}
+.navlinks a:hover{color:var(--mint)}
+.btn{background:linear-gradient(110deg,#ff8994,#e52f57);color:#26070f;box-shadow:0 7px 24px #ff536422}
+.btn:hover{box-shadow:0 12px 30px #ff536444}
+.eyebrow{border-color:#ff536435;background:#ff53640d}
+.eyebrow:before{background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hero h1 span{background:linear-gradient(100deg,#ff9da5 5%,#ff5364 55%,#d65a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroPanel,.panel,.toolCard{background:linear-gradient(145deg,#301521d9,#180d17ed);border-color:#79405270}
+.heroPanel:before{background:#ff536420}.heroPanel:after{background:#d65a9a20}
+.mini{background:linear-gradient(145deg,#351827,#1b101b);border-color:#633447}
+.mini:hover,.toolCard:hover{border-color:#bd536c}
+.tab:hover{border-color:#ff536488}
+.tab.active{background:linear-gradient(120deg,#581b2b,#3d172b);border-color:#ff5364;color:#ff9da5;box-shadow:0 5px 22px #ff536418}
+.field input:focus,.field select:focus{border-color:var(--mint);box-shadow:0 0 0 4px #ff536420}
+.result{background:linear-gradient(135deg,#3b1725,#281322);border-color:#a13d5b}
+.feature{background:linear-gradient(145deg,#301724,#1b101b);border-color:#633447}
+.feature:hover{border-color:#ff536488}
+.feature .icon{background:#ff536415;border-color:#ff536430}
+.notice{border-color:#80503a;background:linear-gradient(120deg,#302018,#24151b)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:var(--mint)}
+@keyframes saroxGlow{0%,100%{box-shadow:0 0 20px #ff536416}50%{box-shadow:0 0 38px #ff536438}}
+.sarox-intro{background:radial-gradient(ellipse at 50% 48%,#50182a 0%,#1d101b 38%,#09060b 78%)}
+.intro-mark{color:#26070f;background:linear-gradient(145deg,#ffc0a8,#ff5364 58%,#b91f43);box-shadow:0 0 35px #ff536466,0 0 110px #ff536435,inset 0 2px 0 #ffffffb5}
+.intro-wordmark span{color:#ff5364}
+.intro-loader i{background:linear-gradient(90deg,#ff5364,#ff9da5);box-shadow:0 0 14px #ff5364}
+.intro-orbit{border-color:#ff8a9614;box-shadow:0 0 80px #ff53640a}
+.orbit-one:before{background:#ff8994;box-shadow:0 0 20px #ff8994}
+.orbit-two:after{background:#ffb0a5;box-shadow:0 0 20px #ffb0a5}
+.calc-key.operator{background:#4a1b2b;color:#ff9da5;border-color:#8d4059}
+.calc-key.equals{background:linear-gradient(130deg,#ff9da5,#e52f57);color:#26070f}
+.calc-screen{border-color:#633447;background:linear-gradient(145deg,#170c15,#281321)}
+
 </style>
 </head>
 <body>
