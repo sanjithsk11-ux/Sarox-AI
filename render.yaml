@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: finox-ai
+    name: sarox-ai
     runtime: static
     buildCommand: ""
     staticPublishPath: .
