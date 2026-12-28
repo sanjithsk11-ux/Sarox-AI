@@ -41,7 +41,7 @@ function calcSimple(){const P=num('siP'),R=num('siR'),T=num('siT');fail('siErr',
 function calcGoal(){const goal=num('goalA'),saved=num('goalS'),months=num('goalM');fail('goalErr','');if(!valid(goal,0.01,1e15)||!valid(saved,0,1e15)||!valid(months,1,1200)||!Number.isInteger(months)){fail('goalErr','Enter a positive target, valid savings amount and whole number of months (1–1200).');return}if(saved>=goal){show('goalOut',fmt(0),'You have already reached or exceeded this target.');return}const monthly=(goal-saved)/months;show('goalOut',fmt(monthly)+' / month','Estimated amount to set aside');document.getElementById('goalOut').innerHTML+='<div class="breakdown"><div><span>Remaining amount</span><b>'+fmt(goal-saved)+'</b></div><div><span>Months</span><b>'+months+'</b></div></div>'}
 const SUPABASE_URL="https://plehpypewghlkzwjscdc.supabase.co";
 const SUPABASE_KEY="sb_publishable_nbp6RR69f1EuJFLiUcX7hg_TwR1aZLY";
-let sb=null,authMode='login',chatHistory=[];
+let sb=null,authMode='login',chatHistory=[],activeThreadId=null;
 async function initAuth(){
   try{
     const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
@@ -56,7 +56,7 @@ function updateAccount(session){
  document.getElementById('signupBtn').classList.toggle('hidden',logged);
  document.getElementById('logoutBtn').classList.toggle('hidden',!logged);
  document.getElementById('accountLabel').textContent=logged?(session.user.email||'Signed in'):'';
- if(!logged){document.getElementById('chatLog').textContent='Sign in or create an account to start chatting with FINOX AI.';}
+ if(!logged){chatHistory=[];activeThreadId=null;document.getElementById('chatLog').textContent='Sign in or create an account to start chatting with FINOX AI.';}
  else document.getElementById('chatLog').textContent='You are signed in. Ask FINOX AI a finance question.';
 }
 function openAuth(mode){authMode=mode;document.getElementById('authTitle').textContent=mode==='signup'?'Create your account':'Log in';document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Log in';document.getElementById('authMessage').textContent='';document.getElementById('authDialog').classList.remove('hidden');document.getElementById('authDialog').style.display='grid';}
@@ -70,7 +70,7 @@ async function submitAuth(){
  if(authMode==='signup'&&!result.data.session){out.textContent='Check your email to confirm your account, then log in.';return;}
  out.textContent='Success';closeAuth();
 }
-async function logout(){if(sb)await sb.auth.signOut();chatHistory=[];}
+async function logout(){if(sb)await sb.auth.signOut();chatHistory=[];activeThreadId=null;}
 async function sendMessage(){
  const input=document.getElementById('chatInput'),out=document.getElementById('chatLog'),err=document.getElementById('chatError'),btn=document.getElementById('sendChat');
  const message=input.value.trim();err.textContent='';
@@ -84,6 +84,17 @@ async function sendMessage(){
   if(error)throw error;
   if(data.error)throw new Error(data.error);
   chatHistory.push({role:'user',content:message},{role:'assistant',content:data.answer});
+  if(!activeThreadId){
+    const {data:thread,error:threadError}=await sb.from('chat_threads').insert({user_id:session.user.id,title:message.slice(0,70)}).select('id').single();
+    if(threadError)throw new Error('AI replied, but chat history could not be saved: '+threadError.message);
+    activeThreadId=thread.id;
+  }
+  const {error:saveError}=await sb.from('chat_messages').insert([
+    {thread_id:activeThreadId,user_id:session.user.id,role:'user',content:message},
+    {thread_id:activeThreadId,user_id:session.user.id,role:'assistant',content:data.answer}
+  ]);
+  if(saveError)throw new Error('AI replied, but chat history could not be saved: '+saveError.message);
+  await sb.from('chat_threads').update({updated_at:new Date().toISOString()}).eq('id',activeThreadId);
   out.textContent='You: '+chatHistory.map(m=>(m.role==='user'?'You: ':'FINOX AI: ')+m.content).join('\n\n');
  }catch(e){err.textContent=e.message||'Could not reach FINOX AI. Please try again.';out.textContent=out.textContent.replace('FINOX AI: Thinking…','FINOX AI: Not available right now.');}
  finally{btn.disabled=false;}
