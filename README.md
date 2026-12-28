@@ -1,17 +1,15 @@
-# FinWise AI
+# Finox AI
 
 A responsive educational finance website with interactive budget and savings-goal calculators and a built-in demo Q&A guide.
 
-## Deploy on Render
+## Live website
 
-1. Sign in to Render and connect your GitHub account.
-2. Choose **New +** → **Blueprint**.
-3. Select this repository: `sanjithsk11-ux/finwise-ai`.
-4. Render reads `render.yaml` and creates the static site.
-5. Click **Apply** and wait for deployment to finish.
+https://sanjithsk11-ux.github.io/finwise-ai/
 
-The site is static and requires no build command.
+## Publish with GitHub Pages
 
-## Important limitations
+This repository is configured for a static site. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 
-This is a front-end demonstration. The assistant uses built-in sample answers, not a live AI model. There is no login, database, bank connection, payment processing, or financial-account integration. Premium and Pro are informational placeholders only. Do not enter sensitive financial credentials.
+## App and assistant limitations
+
+Finox AI is currently a web app/front-end demonstration. The assistant uses built-in sample answers, not a live AI model. There is no login, database, bank connection, payment processing, or financial-account integration. Premium and Pro are informational placeholders only. Do not enter sensitive financial credentials.
