@@ -14,13 +14,68 @@
 .feature .icon .sarox-icon{width:24px;height:24px;margin:0}
 .toolCard h3 .sarox-icon{margin-right:8px;color:var(--mint)}
 .btn .sarox-icon{width:16px;height:16px}
+
+/* SAROX premium visual upgrade */
+:root{--bg:#050b13;--panel:#0b1725;--panel2:#102338;--line:#203a50;--ink:#f5fbff;--muted:#9aafc3;--mint:#62f5bd;--mint2:#103c34;--blue:#73c7ff;--violet:#9a8cff;--gold:#ffd98a}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 12% 8%,#123e3a55 0,transparent 32%),radial-gradient(ellipse at 92% 22%,#193c6750 0,transparent 34%),linear-gradient(145deg,#050b13,#081421 55%,#07101b);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;background-image:linear-gradient(#8cebd90b 1px,transparent 1px),linear-gradient(90deg,#8cebd90b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{max-width:1240px}
+.nav{height:82px;border-bottom:1px solid #9beed51c;backdrop-filter:blur(16px)}
+.brand{font-size:21px;letter-spacing:-.8px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#9bffe0,#39dca5 55%,#168e78);box-shadow:0 0 30px #45e6b344,inset 0 1px 0 #ffffffa8}
+.navlinks{gap:26px}.navlinks a{transition:color .2s,transform .2s}.navlinks a:hover{transform:translateY(-2px)}
+.btn{border-radius:12px;background:linear-gradient(110deg,#79ffd0,#4bdcae);box-shadow:0 7px 24px #45e6b322;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #45e6b344;filter:brightness(1.08)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:#102338cc;border:1px solid #35516a;color:#eaf7ff;box-shadow:none}
+.hero{padding:92px 0 66px;gap:54px;min-height:530px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #55e0ae35;border-radius:999px;background:#55e0ae0d;letter-spacing:1.5px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hero h1{font-size:clamp(46px,6.3vw,78px);letter-spacing:-4px;line-height:.99;margin:22px 0}
+.hero h1 span{background:linear-gradient(100deg,#7dffd0 5%,#68caff 55%,#a99aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.75;color:#b2c5d6}
+.heroPanel,.panel,.toolCard{background:linear-gradient(145deg,#11283bd9,#0a1725ed);border:1px solid #42627b70;border-radius:23px;box-shadow:0 22px 70px #0005,inset 0 1px 0 #ffffff0b}
+.heroPanel{position:relative;overflow:hidden;padding:29px;min-height:310px}
+.heroPanel:before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;background:#55e0ae20;filter:blur(12px)}
+.heroPanel:after{content:"";position:absolute;width:180px;height:180px;left:-90px;bottom:-120px;border-radius:50%;background:#76aaff20;filter:blur(12px)}
+.panelTop,.sample,.sampleNote,.miniGrid{position:relative;z-index:1}
+.sample{font-size:clamp(27px,3vw,38px);letter-spacing:-1.3px;margin-top:27px}
+.sampleNote{color:#a9c2d5}
+.mini{background:linear-gradient(145deg,#132e40,#0b1b2a);border:1px solid #36566b;border-radius:15px;transition:transform .2s,border-color .2s}
+.mini:hover{transform:translateY(-4px);border-color:#62f5bd88}
+.section{padding:58px 0}
+.section h2{font-size:clamp(27px,4vw,36px);letter-spacing:-1.2px}
+.sub{line-height:1.7}
+.tabs{gap:10px}.tab{padding:10px 16px;transition:all .2s}.tab:hover{border-color:#62f5bd88;color:#fff;transform:translateY(-1px)}
+.tab.active{background:linear-gradient(120deg,#12483c,#123b4a);border-color:#62f5bd;color:#8fffd2;box-shadow:0 5px 22px #55e0ae18}
+.toolCard{padding:25px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.toolCard:hover{border-color:#47728b;box-shadow:0 24px 65px #0005,inset 0 1px 0 #ffffff0c}
+.toolCard h3{letter-spacing:-.3px}
+.field input,.field select{background:#071421;border-color:#345168;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus{border-color:var(--mint);box-shadow:0 0 0 4px #55e0ae20}
+.result{background:linear-gradient(135deg,#0d3029,#0b282b);border-color:#327c66;border-radius:15px}
+.feature{background:linear-gradient(145deg,#12283a,#0a1928);border-color:#345168;border-radius:19px;transition:transform .22s,border-color .22s}
+.feature:hover{transform:translateY(-5px);border-color:#62f5bd88}
+.feature .icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#55e0ae15;border:1px solid #55e0ae30}
+.notice{border-radius:16px;border-color:#80643a;background:linear-gradient(120deg,#292416,#1c211e)}
+.footer{border-color:#ffffff1a}
+#chatLog,#globalChatLog{scrollbar-width:thin;scrollbar-color:#42677d #091521}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@keyframes saroxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes saroxGlow{0%,100%{box-shadow:0 0 20px #55e0ae16}50%{box-shadow:0 0 38px #55e0ae38}}
+.heroPanel{animation:saroxFloat 7s ease-in-out infinite,saroxGlow 5s ease-in-out infinite}
+@media(max-width:800px){.hero{padding:58px 0 38px;gap:28px;min-height:0}.hero h1{letter-spacing:-2.5px}.section{padding:42px 0}.nav{height:70px}}
+@media(max-width:480px){.wrap{padding:0 17px}.hero h1{font-size:45px;letter-spacing:-2.3px}.heroPanel{padding:20px}.toolCard{padding:18px}.miniGrid{gap:7px}.mini{padding:10px 8px}.mini strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 .hidden{display:none!important}@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.calcGrid,.featureGrid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin:5px 0}}@media(max-width:480px){.wrap{padding:0 16px}.fields{grid-template-columns:1fr}.navright .ghost{display:none}.hero h1{letter-spacing:-1.8px}}
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="#"><span class="logo" >S</span><span>SAROX <span style="color:var(--mint)">AI</span></span></a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#features">Features</a><a href="#safety">About</a></nav><div class="navright"><span id="accountLabel" style="color:var(--muted);font-size:12px"></span><button id="loginBtn" class="btn ghost small" onclick="openAuth('login')">Log in</button><button id="signupBtn" class="btn small" onclick="openAuth('signup')">Sign up</button><button id="accountSettingsBtn" class="btn ghost small hidden" onclick="openAccountSettings()">Account</button><button id="logoutBtn" class="btn ghost small hidden" onclick="logout()">Log out</button></div></header>
+<header class="wrap nav"><a class="brand" href="#"><span class="logo" aria-label="SAROX logo"><svg viewBox="0 0 40 40" width="27" height="27" fill="none" aria-hidden="true"><path d="M29 9H15a7 7 0 0 0 0 14h10a7 7 0 0 1 0 14H9" stroke="#06251d" stroke-width="5" stroke-linecap="round"/><path d="M12 5v7M28 28v7" stroke="#06251d" stroke-width="3" stroke-linecap="round"/></svg></span><span>SAROX <span style="color:var(--mint)">AI</span></span></a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#features">Features</a><a href="#safety">About</a></nav><div class="navright"><span id="accountLabel" style="color:var(--muted);font-size:12px"></span><button id="loginBtn" class="btn ghost small" onclick="openAuth('login')">Log in</button><button id="signupBtn" class="btn small" onclick="openAuth('signup')">Sign up</button><button id="accountSettingsBtn" class="btn ghost small hidden" onclick="openAccountSettings()">Account</button><button id="logoutBtn" class="btn ghost small hidden" onclick="logout()">Log out</button></div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Financial clarity, not guesswork</div><h1>Make your money<br><span>make sense.</span></h1><p class="lead">Plan with confidence using transparent financial calculators. Every result shows the formula and assumptions behind it — so you can check the maths, not just trust a number.</p><div class="actions"><a class="btn" href="#calculators">Explore calculators ↓</a><a class="btn ghost" href="#features">How SAROX works</a></div></div><aside class="heroPanel"><div class="panelTop"><span>SAROX CALCULATION STANDARD</span><span>01 / 04</span></div><div class="sample">Clear inputs. Clear maths.</div><div class="sampleNote">Illustrative examples only — no promised returns.</div><div class="miniGrid"><div class="mini"><strong>EMI</strong><span>Loan planning</span></div><div class="mini"><strong>SIP</strong><span>Monthly investing</span></div><div class="mini"><strong>₹</strong><span>INR default</span></div></div></aside></section>
+<section class="hero"><div><div class="eyebrow">Financial clarity, not guesswork</div><h1>Make your money<br><span>make sense.</span></h1><p class="lead">Plan with confidence using transparent financial calculators. Every result shows the formula and assumptions behind it — so you can check the maths, not just trust a number.</p><div class="actions"><a class="btn" href="#calculators">Explore calculators ↓</a><a class="btn ghost" href="#features">How SAROX works</a></div></div><aside class="heroPanel"><div class="panelTop"><span>✦ SAROX INTELLIGENCE</span><span>● SYSTEM READY</span></div><div class="sample">Your money.<br><span style="color:var(--mint)">Your clarity.</span></div><div class="sampleNote">A smarter space to understand every financial move.</div><div class="miniGrid"><div class="mini"><strong>05</strong><span>Smart calculators</span></div><div class="mini"><strong>AI</strong><span>Learning assistant</span></div><div class="mini"><strong>24/7</strong><span>Learn at your pace</span></div></div></aside></section>
 <section class="section" id="calculators"><div class="eyebrow">Interactive money tools</div><h2>Choose a calculator.</h2><p class="sub">Calculations run locally in your browser. Enter valid numbers to see the result and a calculation breakdown.</p>
 <div class="tabs" role="tablist"><button class="tab active" data-tab="emi">Loan EMI</button><button class="tab" data-tab="compound">Compound interest</button><button class="tab" data-tab="sip">Monthly SIP estimate</button><button class="tab" data-tab="simple">Simple interest</button><button class="tab" data-tab="goal">Savings goal</button></div>
 <div id="emi" class="calcGrid calcPanel"><article class="toolCard"><h3>Loan EMI calculator</h3><p class="sub">Fixed monthly payment for a reducing-balance loan.</p><div class="fields"><label class="field">Loan amount (₹)<input id="emiP" type="number" min="1" step="any" value="1000000"></label><label class="field">Annual interest rate (%)<input id="emiR" type="number" min="0" max="100" step="any" value="9"></label><label class="field">Loan term (years)<input id="emiY" type="number" min="0.01" max="100" step="any" value="5"></label></div><button class="btn" onclick="calcEMI()">Calculate EMI</button><div id="emiOut" class="result" aria-live="polite">Enter your loan details and calculate.</div><div id="emiErr" class="error"></div></article><article class="toolCard"><h3>What this result means</h3><p class="sub">The EMI is the same each month under the assumptions shown.</p><p style="color:var(--muted);font-size:13px">The estimate assumes a fixed annual rate, monthly repayments, no fees, no rate changes and no prepayments. A lender's actual schedule may differ because of rounding, fees or repayment dates.</p><div class="result"><strong>Formula</strong><div class="breakdown">EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)<br><br>P = principal · r = monthly rate · n = number of monthly payments</div></div></article></div>
