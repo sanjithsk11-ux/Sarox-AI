@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .intro-wordmark span{color:#62f5bd}.intro-wordmark sup{font-size:13px;letter-spacing:0;vertical-align:top;margin-left:5px;color:#9bb5c8}
 .intro-tagline{margin-top:15px;color:#9fb9c9;font-size:10px;font-weight:800;letter-spacing:4px;animation:introFade .8s .4s both}
 .intro-loader{width:150px;height:3px;margin-top:34px;border-radius:9px;background:#ffffff1c;overflow:hidden}
-.intro-loader i{display:block;width:45%;height:100%;border-radius:9px;background:linear-gradient(90deg,#55e0ae,#82caff);box-shadow:0 0 14px #62f5bd;animation:introLoad 1.65s ease-in-out both}
+.intro-loader i{display:block;width:45%;height:100%;border-radius:9px;background:linear-gradient(90deg,#55e0ae,#82caff);box-shadow:0 0 14px #62f5bd;animation:introLoad 3.8s ease-in-out both}
 .intro-orbit{position:absolute;width:min(75vw,580px);aspect-ratio:1;border:1px solid #78f6d014;border-radius:50%;box-shadow:0 0 80px #55e0ae0a;animation:orbitSpin 18s linear infinite}
 .orbit-one:before,.orbit-two:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#7bffd2;box-shadow:0 0 20px #7bffd2}
 .orbit-one:before{top:17%;left:17%}.orbit-two{width:min(95vw,760px);border-style:dashed;animation-direction:reverse;animation-duration:28s}.orbit-two:after{right:13%;bottom:20%;background:#82caff;box-shadow:0 0 20px #82caff}
@@ -98,7 +98,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <div id="saroxIntro" class="sarox-intro" role="status" aria-label="SAROX AI loading">
  <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
  <div class="intro-content">
-  <div class="intro-mark"><svg viewBox="0 0 64 64" width="62" height="62" fill="none" aria-hidden="true"><path d="M48 12H24a12 12 0 0 0 0 24h16a12 12 0 0 1 0 24H16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M19 6v12M45 46v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div class="intro-mark"><svg viewBox="0 0 64 64" width="66" height="66" fill="none" aria-hidden="true"><path d="M12 17 32 6l20 11v30L32 58 12 47V17Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="m19 23 13-7 13 7-13 7-13-7Z" fill="currentColor" opacity=".22"/><path d="m19 23 13 7 13-7M32 30v15M19 37l13 8 13-8" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m39 16 7 4v8" stroke="#08795f" stroke-width="2.5" stroke-linecap="round"/></svg></div>
   <div class="intro-wordmark">SAROX<span>AI</span><sup>™</sup></div>
   <div class="intro-tagline">THINK CLEAR. MOVE SMART.</div>
   <div class="intro-loader"><i></i></div>
@@ -424,7 +424,7 @@ calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
  function closeIntro(){if(closed)return;closed=true;intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),800);}
  const skip=document.getElementById('introSkip');
  if(skip)skip.addEventListener('click',closeIntro);
- window.setTimeout(closeIntro,2600);
+ window.setTimeout(closeIntro,5000);
 })();
 </script>
 </body></html>
