@@ -134,7 +134,7 @@ async function sendMessage(){
   if(saveError)throw new Error('AI replied, but chat history could not be saved: '+saveError.message);
   await sb.from('chat_threads').update({updated_at:new Date().toISOString()}).eq('id',activeThreadId);
   out.textContent='You: '+chatHistory.map(m=>(m.role==='user'?'You: ':'SAROX AI: ')+m.content).join('\n\n');
- }catch(e){err.textContent=e.message||'Could not reach SAROX AI. Please try again.';out.textContent=out.textContent.replace('SAROX AI: Thinking…','SAROX AI: Not available right now.');}
+ }catch(e){let message=e.message||'Could not reach SAROX AI. Please try again.';try{if(e.context&&typeof e.context.json==='function'){const payload=await e.context.json();if(payload?.error)message=payload.error;if(payload?.banned_until)message+=' Access returns: '+new Date(payload.banned_until).toLocaleString();}}catch(_){}err.textContent=message;out.textContent=out.textContent.replace('SAROX AI: Thinking…','SAROX AI: Message not sent.');}
  finally{btn.disabled=false;}
 }
 document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
