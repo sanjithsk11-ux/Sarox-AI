@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     body: JSON.stringify({
       model: Deno.env.get("OPENAI_MODEL") ?? "gpt-4o-mini",
       messages: [
-        { role: "system", content: "You are FINOX AI, an educational personal-finance assistant. Explain concepts clearly, show assumptions, distinguish facts from estimates, and never guarantee returns. Do not claim to be a licensed financial adviser. Do not request passwords, OTPs, card numbers, or bank login credentials. For investing questions, explain risks and encourage independent verification. Do not provide personalized buy/sell instructions." },
+        { role: "system", content: "You are SAROX, an educational personal-finance assistant. Explain concepts clearly, show assumptions, distinguish facts from estimates, and never guarantee returns. Do not claim to be a licensed financial adviser. Do not request passwords, OTPs, card numbers, or bank login credentials. For investing questions, explain risks and encourage independent verification. Do not provide personalized buy/sell instructions." },
         ...history,
         { role: "user", content: message }
       ],
@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   if (!upstream.ok) {
     const detail = await upstream.text();
     console.error("AI provider error", upstream.status, detail.slice(0, 500));
-    return Response.json({ error: "FINOX AI is temporarily unavailable. Please try again." }, { status: 502, headers: cors });
+    return Response.json({ error: "SAROX is temporarily unavailable. Please try again." }, { status: 502, headers: cors });
   }
   const result = await upstream.json();
   const answer = result?.choices?.[0]?.message?.content;
