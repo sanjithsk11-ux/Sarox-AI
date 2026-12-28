@@ -1,17 +1,19 @@
-# SAROX
+# SAROX AI
 
-SAROX is an educational finance website with interactive calculators and an AI-powered finance learning assistant. Users can create an account, sign in, ask finance questions, and save their latest conversation.
+SAROX AI is an educational finance website with interactive calculators, a username-and-password account system, a moderated community chat, daily streaks, and an AI-powered finance learning assistant.
 
 ## Live website
 
-https://sanjithsk11-ux.github.io/finox-ai/
+https://sanjithsk11-ux.github.io/Sarox-AI/
 
 ## Features
 
 - Loan EMI, compound interest, SIP, simple interest and savings-goal calculators.
-- Email/password account registration and sign-in.
-- Authenticated AI chat powered by the SAROX assistant backend.
-- Saved conversations associated with the signed-in account.
+- Username-and-password registration and sign-in (no email or Google sign-in UI).
+- Username rules: 3–16 characters, letters and numbers only, at least 3 letters, no spaces or symbols, and blocked-word moderation.
+- Account recovery using a one-time recovery code.
+- Authenticated AI chat with saved conversations.
+- Moderated global chat, message reporting and daily streak check-ins.
 
 ## Deployment
 
@@ -19,8 +21,8 @@ The static website is published with GitHub Pages from the `main` branch using t
 
 ## Backend
 
-Authentication, database storage and the `finox-chat` Supabase Edge Function are hosted in the connected Supabase project. The Edge Function uses the server-side `OPENAI_API_KEY` secret; never place that secret in browser code or commit it to this repository.
+Authentication, database storage, community features and AI requests are hosted in the connected Supabase project. The Edge Functions use server-side secrets; never place service-role keys or the OpenAI API key in browser code or commit them to this repository.
 
 ## Important
 
-SAROX provides educational information and estimates, not banking, brokerage, lending or personalized investment-advice services. It does not connect to bank accounts or process payments. Never enter passwords, OTPs, card details or bank credentials.
+SAROX AI provides educational information and estimates, not banking, brokerage, lending or personalized investment-advice services. It does not connect to bank accounts or process payments. Never enter passwords, OTPs, card details or bank credentials into chat messages.
