@@ -70,9 +70,41 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .hidden{display:none!important}@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.calcGrid,.featureGrid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin:5px 0}}@media(max-width:480px){.wrap{padding:0 16px}.fields{grid-template-columns:1fr}.navright .ghost{display:none}.hero h1{letter-spacing:-1.8px}}
+
+/* SAROX cinematic opening */
+.sarox-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#123e3b 0%,#091927 38%,#040912 78%);transition:opacity .75s ease,visibility .75s ease}
+.sarox-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;animation:introRise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.intro-mark{width:112px;height:112px;display:grid;place-items:center;border-radius:34px;color:#05251c;background:linear-gradient(145deg,#a2ffe0,#52e9b8 58%,#159b7c);box-shadow:0 0 35px #55e0ae66,0 0 110px #55e0ae35,inset 0 2px 0 #ffffffb5;animation:markReveal .95s cubic-bezier(.16,1,.3,1) both,introPulse 2s ease-in-out .9s infinite}
+.intro-wordmark{margin-top:25px;color:#f5fbff;font-size:clamp(38px,8vw,62px);font-weight:950;letter-spacing:7px;line-height:1}
+.intro-wordmark span{color:#62f5bd}.intro-wordmark sup{font-size:13px;letter-spacing:0;vertical-align:top;margin-left:5px;color:#9bb5c8}
+.intro-tagline{margin-top:15px;color:#9fb9c9;font-size:10px;font-weight:800;letter-spacing:4px;animation:introFade .8s .4s both}
+.intro-loader{width:150px;height:3px;margin-top:34px;border-radius:9px;background:#ffffff1c;overflow:hidden}
+.intro-loader i{display:block;width:45%;height:100%;border-radius:9px;background:linear-gradient(90deg,#55e0ae,#82caff);box-shadow:0 0 14px #62f5bd;animation:introLoad 1.65s ease-in-out both}
+.intro-orbit{position:absolute;width:min(75vw,580px);aspect-ratio:1;border:1px solid #78f6d014;border-radius:50%;box-shadow:0 0 80px #55e0ae0a;animation:orbitSpin 18s linear infinite}
+.orbit-one:before,.orbit-two:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#7bffd2;box-shadow:0 0 20px #7bffd2}
+.orbit-one:before{top:17%;left:17%}.orbit-two{width:min(95vw,760px);border-style:dashed;animation-direction:reverse;animation-duration:28s}.orbit-two:after{right:13%;bottom:20%;background:#82caff;box-shadow:0 0 20px #82caff}
+.intro-skip{position:absolute;right:24px;bottom:22px;border:1px solid #ffffff2b;border-radius:999px;padding:8px 14px;color:#c5d7e4;background:#ffffff0b;font:600 12px inherit;cursor:pointer}
+@keyframes introRise{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes markReveal{from{opacity:0;transform:scale(.55) rotate(-18deg);filter:blur(8px)}to{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
+@keyframes introPulse{0%,100%{box-shadow:0 0 35px #55e0ae66,0 0 110px #55e0ae35,inset 0 2px 0 #ffffffb5}50%{box-shadow:0 0 48px #55e0ae99,0 0 145px #55e0ae55,inset 0 2px 0 #ffffffb5}}
+@keyframes introFade{from{opacity:0;letter-spacing:8px}to{opacity:1;letter-spacing:4px}}
+@keyframes introLoad{from{transform:translateX(-110%)}to{transform:translateX(245%)}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sarox-intro,.sarox-intro *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div id="saroxIntro" class="sarox-intro" role="status" aria-label="SAROX AI loading">
+ <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
+ <div class="intro-content">
+  <div class="intro-mark"><svg viewBox="0 0 64 64" width="62" height="62" fill="none" aria-hidden="true"><path d="M48 12H24a12 12 0 0 0 0 24h16a12 12 0 0 1 0 24H16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M19 6v12M45 46v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div class="intro-wordmark">SAROX<span>AI</span><sup>™</sup></div>
+  <div class="intro-tagline">THINK CLEAR. MOVE SMART.</div>
+  <div class="intro-loader"><i></i></div>
+ </div>
+ <button class="intro-skip" type="button" id="introSkip">Skip intro</button>
+</div>
 <header class="wrap nav"><a class="brand" href="#"><span class="logo" aria-label="SAROX logo"><svg viewBox="0 0 40 40" width="27" height="27" fill="none" aria-hidden="true"><path d="M29 9H15a7 7 0 0 0 0 14h10a7 7 0 0 1 0 14H9" stroke="#06251d" stroke-width="5" stroke-linecap="round"/><path d="M12 5v7M28 28v7" stroke="#06251d" stroke-width="3" stroke-linecap="round"/></svg></span><span>SAROX <span style="color:var(--mint)">AI</span></span></a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#features">Features</a><a href="#safety">About</a></nav><div class="navright"><span id="accountLabel" style="color:var(--muted);font-size:12px"></span><button id="loginBtn" class="btn ghost small" onclick="openAuth('login')">Log in</button><button id="signupBtn" class="btn small" onclick="openAuth('signup')">Sign up</button><button id="accountSettingsBtn" class="btn ghost small hidden" onclick="openAccountSettings()">Account</button><button id="logoutBtn" class="btn ghost small hidden" onclick="logout()">Log out</button></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">Financial clarity, not guesswork</div><h1>Make your money<br><span>make sense.</span></h1><p class="lead">Plan with confidence using transparent financial calculators. Every result shows the formula and assumptions behind it — so you can check the maths, not just trust a number.</p><div class="actions"><a class="btn" href="#calculators">Explore calculators ↓</a><a class="btn ghost" href="#features">How SAROX works</a></div></div><aside class="heroPanel"><div class="panelTop"><span>✦ SAROX INTELLIGENCE</span><span>● SYSTEM READY</span></div><div class="sample">Your money.<br><span style="color:var(--mint)">Your clarity.</span></div><div class="sampleNote">A smarter space to understand every financial move.</div><div class="miniGrid"><div class="mini"><strong>05</strong><span>Smart calculators</span></div><div class="mini"><strong>AI</strong><span>Learning assistant</span></div><div class="mini"><strong>24/7</strong><span>Learn at your pace</span></div></div></aside></section>
@@ -383,5 +415,16 @@ initSaroxIcons();
 document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
 initAuth();
 calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
+
+// Cinematic logo intro: skip is always available; the page remains usable underneath.
+(function(){
+ const intro=document.getElementById('saroxIntro');
+ if(!intro)return;
+ let closed=false;
+ function closeIntro(){if(closed)return;closed=true;intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),800);}
+ const skip=document.getElementById('introSkip');
+ if(skip)skip.addEventListener('click',closeIntro);
+ window.setTimeout(closeIntro,2600);
+})();
 </script>
 </body></html>
