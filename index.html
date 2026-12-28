@@ -736,7 +736,7 @@ calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
  // Subtle, short synthesized tap sounds; no external audio files or tracking.
  document.addEventListener('click',e=>{
   const target=e.target.closest('button,.tab,.calc-key');
-  if(!target||target===startButton||target.id==='ambientToggle'||target.disabled||!Audio)return;
+  if(!target||target===startButton||target.disabled||!Audio)return;
   try{
    if(!ctx)ctx=new Audio();
    if(ctx.state==='suspended')ctx.resume();
