@@ -1,15 +1,26 @@
-# Finox AI
+# SAROX
 
-A responsive educational finance website with interactive budget and savings-goal calculators and a built-in demo Q&A guide.
+SAROX is an educational finance website with interactive calculators and an AI-powered finance learning assistant. Users can create an account, sign in, ask finance questions, and save their latest conversation.
 
 ## Live website
 
-https://sanjithsk11-ux.github.io/finwise-ai/
+https://sanjithsk11-ux.github.io/finox-ai/
 
-## Publish with GitHub Pages
+## Features
 
-This repository is configured for a static site. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+- Loan EMI, compound interest, SIP, simple interest and savings-goal calculators.
+- Email/password account registration and sign-in.
+- Authenticated AI chat powered by the SAROX assistant backend.
+- Saved conversations associated with the signed-in account.
 
-## App and assistant limitations
+## Deployment
 
-Finox AI is currently a web app/front-end demonstration. The assistant uses built-in sample answers, not a live AI model. There is no login, database, bank connection, payment processing, or financial-account integration. Premium and Pro are informational placeholders only. Do not enter sensitive financial credentials.
+The static website is published with GitHub Pages from the `main` branch using the workflow in `.github/workflows/deploy.yml`.
+
+## Backend
+
+Authentication, database storage and the `finox-chat` Supabase Edge Function are hosted in the connected Supabase project. The Edge Function uses the server-side `OPENAI_API_KEY` secret; never place that secret in browser code or commit it to this repository.
+
+## Important
+
+SAROX provides educational information and estimates, not banking, brokerage, lending or personalized investment-advice services. It does not connect to bank accounts or process payments. Never enter passwords, OTPs, card details or bank credentials.
