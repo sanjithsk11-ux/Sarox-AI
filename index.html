@@ -239,6 +239,76 @@ body:before{opacity:.09;background-size:56px 56px}
 @keyframes launchBar{0%{transform:scaleX(0);transform-origin:left;background-position:0 0}80%{transform:scaleX(1);transform-origin:left;background-position:100% 0}100%{transform:scaleX(1);transform-origin:left}}
 @media(prefers-reduced-motion:reduce){.sarox-intro:before,.sarox-intro:after,.intro-orbit,.intro-content,.intro-mark,.intro-mark:before,.intro-mark:after,.intro-wordmark,.intro-tagline,.intro-loader,.intro-loader i{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
+
+/* SAROX deep-crimson atmosphere + signature button motion */
+:root{--bg:#090308;--panel:#190912;--panel2:#260d18;--line:#5a1c30;--ink:#fff3f5;--muted:#c09aa6;--mint:#ff304f;--mint2:#4a1022;--blue:#ff7185;--violet:#a92855;--gold:#ffb4a6;--red:#ff536d}
+body{
+ background:
+  radial-gradient(ellipse at 12% 12%,#7c102c55 0,transparent 30%),
+  radial-gradient(ellipse at 88% 18%,#510d2b66 0,transparent 34%),
+  radial-gradient(ellipse at 50% 100%,#39071988 0,transparent 42%),
+  repeating-linear-gradient(125deg,#ffffff04 0 1px,transparent 1px 34px),
+  linear-gradient(145deg,#070207 0%,#180610 46%,#0b0309 100%);
+ background-attachment:fixed;
+}
+body:before{opacity:.24;background-image:linear-gradient(#ff536d10 1px,transparent 1px),linear-gradient(90deg,#ff536d10 1px,transparent 1px);background-size:34px 34px}
+.heroPanel,.panel,.toolCard,.feature{background:linear-gradient(145deg,#35101fef 0%,#1b0914f5 48%,#11060e 100%);border-color:#87314b88;box-shadow:0 22px 70px #0009,inset 0 1px 0 #ffccd20c}
+.mini,.calc-screen,.calc-history-item{background:linear-gradient(145deg,#3a1021,#1b0914);border-color:#70253e}
+.nav{border-bottom-color:#ff536d35;background:linear-gradient(90deg,#10040be0,#210916c9,#10040be0)}
+.eyebrow{background:linear-gradient(110deg,#6a102b55,#2b091d88);border-color:#ff536d66;color:#ff9aa9}
+.hero h1 span{background:linear-gradient(100deg,#ffd0c9 0%,#ff536d 38%,#c21b50 72%,#ff8aa0 100%);background-size:220% auto;animation:crimsonTextFlow 7s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.result{background:linear-gradient(135deg,#541329,#260b19);border-color:#d43b61}
+.tab{background:linear-gradient(145deg,#2b1020,#170914);border-color:#64233c;color:#e9c3cd}
+.tab.active{background:linear-gradient(115deg,#7b1234,#3b0d24 65%,#26091b);border-color:#ff647e;color:#fff0f2;box-shadow:0 0 0 1px #ff536d22,0 8px 28px #e51b4a30}
+.field input,.field select{background:linear-gradient(145deg,#12050d,#230b18);border-color:#713047;color:#fff0f3}
+.feature .icon{background:linear-gradient(145deg,#70132f55,#290b1b);border-color:#ff536d55;color:#ff9aaa}
+.logo{background:linear-gradient(145deg,#ffd1c5 0%,#ff536d 42%,#a80d3d 100%);box-shadow:0 0 0 1px #ff9bab55,0 0 32px #ff244e66,inset 0 1px 0 #fff8}
+.sarox-intro{background:radial-gradient(ellipse at 50% 48%,#70132e 0%,#260b1b 40%,#070207 82%)}
+.intro-mark{background:linear-gradient(145deg,#ffd1c5,#ff536d 58%,#a80d3d);color:#260611}
+.intro-orbit{border-color:#ff536d2b;box-shadow:0 0 90px #ff174a16}
+.intro-loader i{background:linear-gradient(90deg,#ff244e,#ff9aaa,#c20e49);box-shadow:0 0 18px #ff315f}
+.btn,.calc-key,.tab,.intro-skip,.ambient-toggle{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.btn{
+ border:1px solid #ff9aa955;
+ background:linear-gradient(115deg,#ff8b98 0%,#ff355b 32%,#d10d45 68%,#8e1039 100%);
+ background-size:220% 220%;color:#26050e;
+ box-shadow:0 8px 0 #650d2b,0 12px 28px #f21e5030,inset 0 1px 0 #fff9;
+ transition:transform .28s cubic-bezier(.2,.9,.25,1.4),box-shadow .28s,background-position .6s,filter .25s;
+}
+.btn:before{
+ content:"";position:absolute;z-index:-1;inset:-60% auto -60% -45%;width:34%;
+ transform:translateX(-180%) rotate(22deg);
+ background:linear-gradient(90deg,transparent,#fff9,transparent);
+ transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.btn:after{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(145deg,#ffffff30,transparent 42%,#47051b22);
+ opacity:.8;
+}
+.btn:hover{transform:translateY(-4px) scale(1.025);background-position:100% 50%;box-shadow:0 11px 0 #650d2b,0 20px 42px #ff174a55,0 0 26px #ff315f35,inset 0 1px 0 #fff}
+.btn:hover:before{transform:translateX(520%) rotate(22deg)}
+.btn:active{transform:translateY(4px) scale(.975);box-shadow:0 2px 0 #650d2b,0 5px 14px #ff174a35}
+.btn.ghost{color:#ffe7ed;border:1px solid #a83b5b;background:linear-gradient(145deg,#401326,#210a17);box-shadow:0 6px 0 #17050e,0 10px 24px #0006,inset 0 1px 0 #ffffff18}
+.btn.ghost:hover{border-color:#ff7890;box-shadow:0 9px 0 #17050e,0 17px 32px #e51b4a35,0 0 22px #ff315f22}
+.btn.small{border-radius:10px}
+.calc-key{border-color:#713047;background:linear-gradient(145deg,#43152a,#210c19);box-shadow:0 5px 0 #12050d,inset 0 1px 0 #ffffff12;transition:transform .22s,box-shadow .22s,border-color .22s,filter .22s}
+.calc-key:hover{transform:translateY(-3px);border-color:#ff647e;box-shadow:0 8px 0 #12050d,0 12px 24px #ff174a2c;filter:brightness(1.18)}
+.calc-key:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 #12050d}
+.calc-key.operator{background:linear-gradient(145deg,#701631,#3b1024);color:#ff9aaa;border-color:#b43a5b}
+.calc-key.equals{background:linear-gradient(115deg,#ff9aa5,#ff365d 48%,#c20e49);color:#26050e;box-shadow:0 5px 0 #650d2b,0 10px 22px #ff174a35}
+.tab{transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.tab:hover{transform:translateY(-3px);box-shadow:0 8px 20px #ff174a20}
+.tab:active{transform:translateY(1px) scale(.98)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8b9d;outline-offset:4px;box-shadow:0 0 0 6px #ff315f24}
+button:disabled{filter:grayscale(.45);opacity:.55;transform:none;box-shadow:none;cursor:not-allowed}
+@keyframes crimsonTextFlow{to{background-position:220% center}}
+@keyframes crimsonAmbientPulse{0%,100%{box-shadow:0 0 22px #ff244e18}50%{box-shadow:0 0 46px #ff244e35}}
+.heroPanel{animation:saroxFloat 7s ease-in-out infinite,crimsonAmbientPulse 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.btn,.calc-key,.tab,.hero h1 span{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
