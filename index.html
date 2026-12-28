@@ -321,6 +321,10 @@ button:not(:disabled):active,.tab:active,.calc-key:active{filter:brightness(1.2)
 @media(max-width:480px){.intro-start{bottom:30px;min-width:210px}}
 @media(prefers-reduced-motion:reduce){.intro-start{transition:none}}
 
+
+/* Sound is locked on after the visitor's required launch gesture. */
+#ambientPlayer{display:none!important}
+.intro-start{min-width:270px}
 </style>
 </head>
 <body>
@@ -332,7 +336,7 @@ button:not(:disabled):active,.tab:active,.calc-key:active{filter:brightness(1.2)
   <div class="intro-tagline">THINK CLEAR. MOVE SMART.</div>
   <div class="intro-loader"><i></i></div>
  </div>
- <button class="intro-skip intro-start" type="button" id="introStart">▶ START SAROX WITH SOUND</button>
+ <button class="intro-skip intro-start" type="button" id="introStart">▶ ENTER SAROX — SOUND REQUIRED</button>
 </div>
 <header class="wrap nav"><a class="brand" href="#"><span class="logo" aria-label="SAROX logo"><svg viewBox="0 0 64 64" width="29" height="29" fill="none" aria-hidden="true"><path d="M12 17 32 6l20 11v30L32 58 12 47V17Z" stroke="#06251d" stroke-width="3.5" stroke-linejoin="round"/><path d="m19 23 13-7 13 7-13 7-13-7Z" fill="#06251d" opacity=".22"/><path d="m19 23 13 7 13-7M32 30v15M19 37l13 8 13-8" stroke="#06251d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m39 16 7 4v8" stroke="#08795f" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>SAROX <span style="color:var(--mint)">AI</span></span></a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#features">Features</a><a href="#safety">About</a></nav><div class="navright"><span id="accountLabel" style="color:var(--muted);font-size:12px"></span><button id="loginBtn" class="btn ghost small" onclick="openAuth('login')">Log in</button><button id="signupBtn" class="btn small" onclick="openAuth('signup')">Sign up</button><button id="accountSettingsBtn" class="btn ghost small hidden" onclick="openAccountSettings()">Account</button><button id="logoutBtn" class="btn ghost small hidden" onclick="logout()">Log out</button></div></header>
 <main class="wrap">
@@ -723,8 +727,14 @@ calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
  function closeIntro(){if(closed)return;closed=true;intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),800);}
  startButton.addEventListener('click',()=>{
   if(closed)return;
-  startButton.disabled=true;startButton.textContent='♪ MUSIC PLAYING — LAUNCHING';
-  try{playIntroScore();}catch(e){startButton.textContent='SOUND UNAVAILABLE — CONTINUING';}
+  startButton.disabled=true;startButton.textContent='♪ SOUND ON — LAUNCHING';
+  // Start the continuous ambient soundtrack from this same user gesture.
+  // Keep its controls hidden so visitors cannot switch the soundtrack off.
+  const ambientToggle=document.getElementById('ambientToggle');
+  const ambientPlayer=document.getElementById('ambientPlayer');
+  if(ambientToggle)ambientToggle.click();
+  if(ambientPlayer)ambientPlayer.classList.add('hidden');
+  try{playIntroScore();}catch(e){startButton.textContent='LAUNCHING';}
   window.setTimeout(closeIntro,5000);
  });
  // Subtle, short synthesized tap sounds; no external audio files or tracking.
