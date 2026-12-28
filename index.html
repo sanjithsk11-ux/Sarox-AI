@@ -23,6 +23,17 @@
 <div id="goal" class="calcGrid calcPanel hidden"><article class="toolCard"><h3>Savings goal planner</h3><p class="sub">Calculate the monthly amount needed with no interest included.</p><div class="fields"><label class="field">Target amount (₹)<input id="goalA" type="number" min="1" step="any" value="100000"></label><label class="field">Already saved (₹)<input id="goalS" type="number" min="0" step="any" value="10000"></label><label class="field">Months available<input id="goalM" type="number" min="1" max="1200" step="1" value="12"></label></div><button class="btn" onclick="calcGoal()">Calculate monthly target</button><div id="goalOut" class="result" aria-live="polite">Your monthly target will appear here.</div><div id="goalErr" class="error"></div></article><article class="toolCard"><h3>How to use the target</h3><p style="color:var(--muted);font-size:13px">This divides the remaining goal amount evenly across the months you enter. It does not include interest, investment returns, fees, taxes or changes in the target.</p><div class="result"><strong>Formula</strong><div class="breakdown">Monthly target = (goal − amount saved) ÷ months remaining</div></div></article></div>
 </section>
 <section class="section" id="assistant"><div class="eyebrow">SAROX AI assistant</div><h2>Ask a money question.</h2><p class="sub">Sign in to use the educational AI assistant. Do not share passwords, OTPs or bank credentials.</p><div class="toolCard"><div id="chatLog" style="min-height:90px;max-height:340px;overflow:auto;color:var(--muted);white-space:pre-wrap">Sign in or create an account to start chatting with SAROX AI.</div><div style="display:flex;gap:9px;margin-top:14px"><input id="chatInput" aria-label="Your question" placeholder="Ask about budgeting, loans or finance concepts…" style="flex:1;min-width:0;background:#081725;border:1px solid #30485e;border-radius:10px;color:var(--ink);padding:12px" maxlength="4000"><button id="sendChat" class="btn" onclick="sendMessage()">Send</button></div><div id="chatError" class="error"></div></div></section>
+<section class="section" id="community"><div class="eyebrow">SAROX community</div><h2>Build your streak. Meet the community.</h2><p class="sub">Check in once each day and share your progress with SAROX members around the world.</p>
+<div class="calcGrid">
+ <article class="toolCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3>🔥 Your daily streak</h3><span id="streakToday" style="font-size:12px;color:var(--muted)">Sign in to begin</span></div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap;margin:18px 0"><div><div id="streakCurrent" style="font-size:36px;font-weight:900;color:var(--mint)">0</div><div style="font-size:12px;color:var(--muted)">Current days</div></div><div><div id="streakBest" style="font-size:36px;font-weight:900;color:var(--gold)">0</div><div style="font-size:12px;color:var(--muted)">Best streak</div></div><div><div id="streakTotal" style="font-size:36px;font-weight:900">0</div><div style="font-size:12px;color:var(--muted)">Total check-ins</div></div></div>
+  <button id="streakCheckinBtn" class="btn" style="width:100%" onclick="checkInStreak()">Check in today</button><button id="streakShareBtn" class="btn ghost" style="width:100%;margin-top:9px" onclick="shareStreak()" disabled>Share my streak in global chat</button><p id="streakMessage" class="error"></p><p style="font-size:11px;color:var(--muted)">A new check-in day starts at midnight India time (IST). Missing a day resets your current streak, not your best streak.</p>
+ </article>
+ <article class="toolCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>🌍 Global chat</h3><button class="btn ghost small" onclick="loadGlobalChat()">Refresh</button></div><p class="sub">Say hello, celebrate milestones and encourage other members. Be respectful.</p>
+  <div id="globalChatLog" style="height:300px;overflow:auto;background:#081725;border:1px solid #30485e;border-radius:12px;padding:12px;color:var(--muted);font-size:13px">Sign in to join the global chat.</div>
+  <div style="display:flex;gap:8px;margin-top:10px"><input id="globalChatInput" maxlength="500" aria-label="Global chat message" placeholder="Write a respectful message…" style="flex:1;min-width:0;background:#081725;border:1px solid #30485e;border-radius:10px;color:var(--ink);padding:11px"><button id="globalChatSendBtn" class="btn" onclick="sendGlobalMessage()">Send</button></div><p id="globalChatError" class="error"></p><p style="font-size:11px;color:var(--muted)">No swearing, harassment, threats, spam or harmful hacking requests. Use Report to flag a message.</p>
+ </article>
+</div></section>
 <section class="section" id="features"><div class="eyebrow">Built around trust</div><h2>Numbers you can inspect.</h2><div class="featureGrid"><article class="feature"><div class="icon">∑</div><h3>Transparent formulas</h3><p>Every calculator explains its formula and key assumptions.</p></article><article class="feature"><div class="icon">✓</div><h3>Input validation</h3><p>Invalid, negative or out-of-range inputs are rejected instead of producing misleading results.</p></article><article class="feature"><div class="icon">⌂</div><h3>Private by design</h3><p>These calculators run in your browser. This version does not ask for bank credentials or store your calculations.</p></article></div></section>
 <section id="safety" class="notice"><strong>Important:</strong> SAROX AI is an educational calculator website, not a bank, lender, broker or registered investment adviser. Results are estimates based only on the inputs and assumptions displayed. They are not guarantees or personalized investment advice. Verify important decisions with the relevant institution or a qualified professional. Never enter passwords, OTPs, card details or bank account credentials here.</section>
 <div id="authDialog" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:18px"><div class="toolCard" style="width:min(420px,100%);box-shadow:0 20px 80px #0009"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="authTitle">Log in</h3><button class="btn ghost small" onclick="closeAuth()">Close</button></div><button id="googleAuthBtn" class="btn ghost" style="width:100%;margin:8px 0 14px" onclick="signInWithGoogle()"><span aria-hidden="true" style="font-weight:900;margin-right:8px">G</span>Continue with Google</button><div style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:0 0 12px"><span style="height:1px;background:var(--line);flex:1"></span>OR USE EMAIL<span style="height:1px;background:var(--line);flex:1"></span></div><label class="field">Email<input id="authEmail" type="email" autocomplete="email" required></label><label class="field">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></label><label id="authConfirmWrap" class="field hidden">Confirm password<input id="authConfirmPassword" type="password" autocomplete="new-password" minlength="8"></label><button id="authSubmit" class="btn" style="width:100%" onclick="submitAuth()">Log in</button><button id="passkeyLoginBtn" class="btn ghost" style="width:100%;margin-top:9px" onclick="signInWithPasskey()">Sign in with a passkey</button><div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:12px"><button class="btn ghost small" onclick="forgotPassword()">Forgot password?</button><button class="btn ghost small" id="authSwitchBtn" onclick="switchAuthMode()">Create account</button></div><p id="authMessage" class="error"></p><p style="font-size:12px;color:var(--muted)">Use at least 8 characters. Keep your password private.</p></div></div><div id="accountDialog" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:21;place-items:center;padding:18px;overflow:auto"><div class="toolCard" style="width:min(520px,100%);max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Account & security</h3><button class="btn ghost small" onclick="closeAccountSettings()">Close</button></div><p id="accountEmail" style="color:var(--muted);font-size:13px"></p><h4>Passkeys</h4><p style="color:var(--muted);font-size:12px">Save a passkey on this device or password manager for faster, phishing-resistant sign-in.</p><button class="btn" style="width:100%" onclick="registerPasskey()">Save a passkey</button><div id="passkeyList" style="margin:12px 0;color:var(--muted);font-size:13px">Loading passkeys…</div><div class="divider" style="border-top:1px solid var(--line);margin:16px 0"></div><h4>Password</h4><label class="field">New password<input id="newAccountPassword" type="password" minlength="8" autocomplete="new-password"></label><label class="field">Confirm new password<input id="confirmAccountPassword" type="password" minlength="8" autocomplete="new-password"></label><button class="btn" style="width:100%" onclick="changeAccountPassword()">Set / change password</button><p id="passwordSettingsMessage" class="error"></p><div style="border-top:1px solid var(--line);margin:16px 0"></div><h4>Recovery email</h4><p style="color:var(--muted);font-size:12px">Your verified account email is used for password recovery. Changing it changes your sign-in email and requires email confirmation.</p><label class="field">New account / recovery email<input id="newAccountEmail" type="email" autocomplete="email"></label><button class="btn ghost" style="width:100%" onclick="changeAccountEmail()">Update verified email</button><p id="emailSettingsMessage" class="error"></p></div></div>
@@ -59,7 +70,7 @@ function updateAccount(session){
  document.getElementById('accountSettingsBtn').classList.toggle('hidden',!logged);
  document.getElementById('accountLabel').textContent=logged?(session.user.email||'Signed in'):'';
  if(!logged){chatHistory=[];activeThreadId=null;document.getElementById('chatLog').textContent='Sign in or create an account to start chatting with SAROX AI.';}
- else {chatHistory=[];activeThreadId=null;document.getElementById('chatLog').textContent='Loading your saved conversation…';loadLatestConversation(session);}
+ else {chatHistory=[];activeThreadId=null;document.getElementById('chatLog').textContent='Loading your saved conversation…';loadLatestConversation(session);loadCommunity();}
 }
 async function loadLatestConversation(session){
  try{
@@ -137,6 +148,99 @@ async function sendMessage(){
  }catch(e){let message=e.message||'Could not reach SAROX AI. Please try again.';try{if(e.context&&typeof e.context.json==='function'){const payload=await e.context.json();if(payload?.error)message=payload.error;if(payload?.banned_until)message+=' Access returns: '+new Date(payload.banned_until).toLocaleString();}}catch(_){}err.textContent=message;out.textContent=out.textContent.replace('SAROX AI: Thinking…','SAROX AI: Message not sent.');}
  finally{btn.disabled=false;}
 }
+
+let communityChannel=null;
+async function communityInvoke(action,payload={}){
+ const {data,error}=await sb.functions.invoke('finox-chat',{body:{action,...payload}});
+ if(error){let message=error.message||'Request failed';try{if(error.context?.json){const body=await error.context.json();message=body.error||message;}}catch(_){}throw new Error(message);}
+ if(data?.error)throw new Error(data.error);
+ return data;
+}
+async function loadCommunity(){
+ if(!sb||!activeUserId)return;
+ await Promise.all([loadStreakStatus(),loadGlobalChat()]);
+ if(communityChannel)await sb.removeChannel(communityChannel);
+ communityChannel=sb.channel('sarox-global-chat-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'sarox_global_chat_messages'},()=>loadGlobalChat()).subscribe();
+}
+async function loadStreakStatus(){
+ const msg=document.getElementById('streakMessage');
+ try{
+  const data=await communityInvoke('streak_status'),s=data.streak||{};
+  renderStreak(s);
+ }catch(e){msg.textContent=e.message;}
+}
+function renderStreak(s){
+ document.getElementById('streakCurrent').textContent=s.current_streak||0;
+ document.getElementById('streakBest').textContent=s.longest_streak||0;
+ document.getElementById('streakTotal').textContent=s.total_checkins||0;
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+ const done=s.last_checkin_date===today;
+ document.getElementById('streakToday').textContent=done?'Checked in today':'Not checked in today';
+ document.getElementById('streakCheckinBtn').disabled=done;
+ document.getElementById('streakCheckinBtn').textContent=done?'Come back tomorrow':'Check in today';
+ document.getElementById('streakShareBtn').disabled=!(s.current_streak>0);
+ window.saroxStreak=s;
+}
+async function checkInStreak(){
+ const btn=document.getElementById('streakCheckinBtn'),out=document.getElementById('streakMessage');
+ if(!activeUserId){openAuth('login');return;}
+ btn.disabled=true;out.textContent='Saving today’s check-in…';
+ try{
+  const data=await communityInvoke('streak_checkin');
+  renderStreak(data.streak||{});
+  out.textContent='Daily check-in saved! Keep your streak going.';
+ }catch(e){out.textContent=e.message;btn.disabled=false;}
+}
+async function shareStreak(){
+ const s=window.saroxStreak||{};
+ if(!s.current_streak){document.getElementById('streakMessage').textContent='Check in first to share your streak.';return;}
+ const btn=document.getElementById('streakShareBtn'),out=document.getElementById('streakMessage');
+ btn.disabled=true;
+ try{
+  await communityInvoke('global_chat_send',{message:'🔥 I’m on a '+s.current_streak+'-day SAROX streak! Join me and check in today.',messageType:'streak'});
+  out.textContent='Your streak was shared with the community!';
+  await loadGlobalChat();
+ }catch(e){out.textContent=e.message;}
+ finally{btn.disabled=false;}
+}
+function renderGlobalChat(messages){
+ const box=document.getElementById('globalChatLog');box.textContent='';
+ if(!messages||!messages.length){box.textContent='No messages yet. Be the first to say hello!';return;}
+ messages.forEach(m=>{
+  const item=document.createElement('div');item.style.cssText='padding:9px 0;border-bottom:1px solid #ffffff16';
+  const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:center';
+  const name=document.createElement('strong');name.style.color=m.message_type==='streak'?'var(--gold)':'var(--mint)';name.textContent=m.display_name||'SAROX member';
+  const time=document.createElement('span');time.style.cssText='font-size:10px;color:var(--muted)';time.textContent=new Date(m.created_at).toLocaleString();
+  top.append(name,time);
+  const body=document.createElement('div');body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);margin:4px 0';body.textContent=m.content;
+  const report=document.createElement('button');report.className='btn ghost small';report.style.cssText='padding:3px 8px;font-size:10px';report.textContent='Report';report.onclick=()=>reportGlobalMessage(m.id);
+  item.append(top,body);if(m.message_type!=='streak'&&m.user_id!==activeUserId)item.append(report);box.append(item);
+ });
+ box.scrollTop=box.scrollHeight;
+}
+async function loadGlobalChat(){
+ if(!sb||!activeUserId)return;
+ try{const data=await communityInvoke('global_chat_list');renderGlobalChat(data.messages||[]);}
+ catch(e){document.getElementById('globalChatError').textContent=e.message;}
+}
+async function sendGlobalMessage(){
+ const input=document.getElementById('globalChatInput'),btn=document.getElementById('globalChatSendBtn'),out=document.getElementById('globalChatError');
+ const message=input.value.trim();out.textContent='';
+ if(!message)return;
+ if(!activeUserId){openAuth('login');return;}
+ btn.disabled=true;
+ try{await communityInvoke('global_chat_send',{message});input.value='';await loadGlobalChat();}
+ catch(e){out.textContent=e.message;}
+ finally{btn.disabled=false;}
+}
+async function reportGlobalMessage(id){
+ const reason=prompt('Why are you reporting this message?','Abusive or inappropriate content');
+ if(reason===null)return;
+ try{const result=await communityInvoke('global_chat_report',{messageId:id,reason});document.getElementById('globalChatError').textContent=result.message||'Report submitted.';}
+ catch(e){document.getElementById('globalChatError').textContent=e.message;}
+}
+document.getElementById('globalChatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendGlobalMessage();});
+
 document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
 initAuth();
 calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
