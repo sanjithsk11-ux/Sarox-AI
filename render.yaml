@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: finwise-ai
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
