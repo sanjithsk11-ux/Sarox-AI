@@ -1,9 +1,9 @@
 {
-  "name": "Finox AI",
-  "short_name": "Finox AI",
+  "name": "SAROX",
+  "short_name": "SAROX",
   "description": "Simple budgeting tools, savings goal planning and financial learning resources.",
-  "start_url": "/finwise-ai/",
-  "scope": "/finwise-ai/",
+  "start_url": "/finox-ai/",
+  "scope": "/finox-ai/",
   "display": "standalone",
   "background_color": "#071525",
   "theme_color": "#071525"
