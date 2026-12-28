@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="#"><span class="logo">F</span><span>FINOX <span style="color:var(--mint)">AI</span></span></a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#features">Features</a><a href="#safety">About</a></nav><div class="navright"><button class="btn ghost small" onclick="authNotice()">Log in</button><button class="btn small" onclick="authNotice()">Sign up</button></div></header>
+<header class="wrap nav"><a class="brand" href="#"><span class="logo">F</span><span>FINOX <span style="color:var(--mint)">AI</span></span></a><nav class="navlinks"><a href="#calculators">Calculators</a><a href="#features">Features</a><a href="#safety">About</a></nav><div class="navright"><span id="accountLabel" style="color:var(--muted);font-size:12px"></span><button id="loginBtn" class="btn ghost small" onclick="openAuth('login')">Log in</button><button id="signupBtn" class="btn small" onclick="openAuth('signup')">Sign up</button><button id="logoutBtn" class="btn ghost small hidden" onclick="logout()">Log out</button></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">Financial clarity, not guesswork</div><h1>Make your money<br><span>make sense.</span></h1><p class="lead">Plan with confidence using transparent financial calculators. Every result shows the formula and assumptions behind it — so you can check the maths, not just trust a number.</p><div class="actions"><a class="btn" href="#calculators">Explore calculators ↓</a><a class="btn ghost" href="#features">How FINOX works</a></div></div><aside class="heroPanel"><div class="panelTop"><span>FINOX CALCULATION STANDARD</span><span>01 / 04</span></div><div class="sample">Clear inputs. Clear maths.</div><div class="sampleNote">Illustrative examples only — no promised returns.</div><div class="miniGrid"><div class="mini"><strong>EMI</strong><span>Loan planning</span></div><div class="mini"><strong>SIP</strong><span>Monthly investing</span></div><div class="mini"><strong>₹</strong><span>INR default</span></div></div></aside></section>
 <section class="section" id="calculators"><div class="eyebrow">Interactive money tools</div><h2>Choose a calculator.</h2><p class="sub">Calculations run locally in your browser. Enter valid numbers to see the result and a calculation breakdown.</p>
@@ -22,8 +22,10 @@
 <div id="simple" class="calcGrid calcPanel hidden"><article class="toolCard"><h3>Simple interest calculator</h3><p class="sub">Interest calculated only on the original principal.</p><div class="fields"><label class="field">Principal (₹)<input id="siP" type="number" min="0" step="any" value="25000"></label><label class="field">Annual interest rate (%)<input id="siR" type="number" min="0" max="100" step="any" value="6"></label><label class="field">Time (years)<input id="siT" type="number" min="0" max="100" step="any" value="3"></label></div><button class="btn" onclick="calcSimple()">Calculate interest</button><div id="siOut" class="result" aria-live="polite">Your result will appear here.</div><div id="siErr" class="error"></div></article><article class="toolCard"><h3>Formula</h3><div class="result"><strong>SI = P × R × T ÷ 100</strong><div class="breakdown">Total amount = principal + simple interest<br><br>Assumes a constant annual rate and no additional deposits or withdrawals.</div></div></article></div>
 <div id="goal" class="calcGrid calcPanel hidden"><article class="toolCard"><h3>Savings goal planner</h3><p class="sub">Calculate the monthly amount needed with no interest included.</p><div class="fields"><label class="field">Target amount (₹)<input id="goalA" type="number" min="1" step="any" value="100000"></label><label class="field">Already saved (₹)<input id="goalS" type="number" min="0" step="any" value="10000"></label><label class="field">Months available<input id="goalM" type="number" min="1" max="1200" step="1" value="12"></label></div><button class="btn" onclick="calcGoal()">Calculate monthly target</button><div id="goalOut" class="result" aria-live="polite">Your monthly target will appear here.</div><div id="goalErr" class="error"></div></article><article class="toolCard"><h3>How to use the target</h3><p style="color:var(--muted);font-size:13px">This divides the remaining goal amount evenly across the months you enter. It does not include interest, investment returns, fees, taxes or changes in the target.</p><div class="result"><strong>Formula</strong><div class="breakdown">Monthly target = (goal − amount saved) ÷ months remaining</div></div></article></div>
 </section>
+<section class="section" id="assistant"><div class="eyebrow">FINOX AI assistant</div><h2>Ask a money question.</h2><p class="sub">Sign in to use the educational AI assistant. Do not share passwords, OTPs or bank credentials.</p><div class="toolCard"><div id="chatLog" style="min-height:90px;max-height:340px;overflow:auto;color:var(--muted);white-space:pre-wrap">Sign in or create an account to start chatting with FINOX AI.</div><div style="display:flex;gap:9px;margin-top:14px"><input id="chatInput" aria-label="Your question" placeholder="Ask about budgeting, loans or finance concepts…" style="flex:1;min-width:0;background:#081725;border:1px solid #30485e;border-radius:10px;color:var(--ink);padding:12px" maxlength="4000"><button id="sendChat" class="btn" onclick="sendMessage()">Send</button></div><div id="chatError" class="error"></div></div></section>
 <section class="section" id="features"><div class="eyebrow">Built around trust</div><h2>Numbers you can inspect.</h2><div class="featureGrid"><article class="feature"><div class="icon">∑</div><h3>Transparent formulas</h3><p>Every calculator explains its formula and key assumptions.</p></article><article class="feature"><div class="icon">✓</div><h3>Input validation</h3><p>Invalid, negative or out-of-range inputs are rejected instead of producing misleading results.</p></article><article class="feature"><div class="icon">⌂</div><h3>Private by design</h3><p>These calculators run in your browser. This version does not ask for bank credentials or store your calculations.</p></article></div></section>
 <section id="safety" class="notice"><strong>Important:</strong> FINOX AI is an educational calculator website, not a bank, lender, broker or registered investment adviser. Results are estimates based only on the inputs and assumptions displayed. They are not guarantees or personalized investment advice. Verify important decisions with the relevant institution or a qualified professional. Never enter passwords, OTPs, card details or bank account credentials here.</section>
+<div id="authDialog" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:18px"><div class="toolCard" style="width:min(420px,100%);box-shadow:0 20px 80px #0009"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="authTitle">Log in</h3><button class="btn ghost small" onclick="closeAuth()">Close</button></div><label class="field">Email<input id="authEmail" type="email" autocomplete="email" required></label><label class="field">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></label><button id="authSubmit" class="btn" style="width:100%" onclick="submitAuth()">Log in</button><p id="authMessage" class="error"></p><p style="font-size:12px;color:var(--muted)">Use at least 8 characters. Keep your password private.</p></div></div>
 </main><footer class="wrap footer"><span>© 2026 FINOX AI · Financial clarity, not guesswork.</span><span>Educational tools · No bank connection · No payments</span></footer>
 <script>
 const fmt=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -37,7 +39,57 @@ function calcCompound(){const P=num('ciP'),annual=num('ciR'),t=num('ciY'),n=num(
 function calcSIP(){const M=num('sipM'),annual=num('sipR'),years=num('sipY'),n=Math.round(years*12);fail('sipErr','');if(!valid(M,0.01,1e12)||!valid(annual,0,100)||!valid(years,0.001,100)||n>1200){fail('sipErr','Enter a positive monthly contribution, rate 0–100%, and duration up to 100 years.');return}const i=annual/1200,FV=i===0?M*n:M*(Math.pow(1+i,n)-1)/i,invested=M*n;show('sipOut',fmt(FV),'Illustrative future value');document.getElementById('sipOut').innerHTML+='<div class="breakdown"><div><span>Total contributions</span><b>'+fmt(invested)+'</b></div><div><span>Illustrative growth</span><b>'+fmt(FV-invested)+'</b></div><div><span>Monthly contributions</span><b>'+n+'</b></div></div>'}
 function calcSimple(){const P=num('siP'),R=num('siR'),T=num('siT');fail('siErr','');if(!valid(P,0,1e15)||!valid(R,0,100)||!valid(T,0,100)){fail('siErr','Use a principal from 0 upward, rate 0–100%, and time 0–100 years.');return}const interest=P*R*T/100;show('siOut',fmt(P+interest),'Total amount after simple interest');document.getElementById('siOut').innerHTML+='<div class="breakdown"><div><span>Principal</span><b>'+fmt(P)+'</b></div><div><span>Simple interest</span><b>'+fmt(interest)+'</b></div></div>'}
 function calcGoal(){const goal=num('goalA'),saved=num('goalS'),months=num('goalM');fail('goalErr','');if(!valid(goal,0.01,1e15)||!valid(saved,0,1e15)||!valid(months,1,1200)||!Number.isInteger(months)){fail('goalErr','Enter a positive target, valid savings amount and whole number of months (1–1200).');return}if(saved>=goal){show('goalOut',fmt(0),'You have already reached or exceeded this target.');return}const monthly=(goal-saved)/months;show('goalOut',fmt(monthly)+' / month','Estimated amount to set aside');document.getElementById('goalOut').innerHTML+='<div class="breakdown"><div><span>Remaining amount</span><b>'+fmt(goal-saved)+'</b></div><div><span>Months</span><b>'+months+'</b></div></div>'}
-function authNotice(){alert('Secure accounts are not enabled yet. FINOX will only add login and sign-up after a real authentication provider is configured. No password is collected or stored by this demo.')}
+const SUPABASE_URL="https://plehpypewghlkzwjscdc.supabase.co";
+const SUPABASE_KEY="sb_publishable_nbp6RR69f1EuJFLiUcX7hg_TwR1aZLY";
+let sb=null,authMode='login',chatHistory=[];
+async function initAuth(){
+  try{
+    const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+    sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+    const {data:{session}}=await sb.auth.getSession(); updateAccount(session);
+    sb.auth.onAuthStateChange((_event,session)=>updateAccount(session));
+  }catch(e){document.getElementById('authMessage').textContent='Authentication could not initialize.';}
+}
+function updateAccount(session){
+ const logged=!!session;
+ document.getElementById('loginBtn').classList.toggle('hidden',logged);
+ document.getElementById('signupBtn').classList.toggle('hidden',logged);
+ document.getElementById('logoutBtn').classList.toggle('hidden',!logged);
+ document.getElementById('accountLabel').textContent=logged?(session.user.email||'Signed in'):'';
+ if(!logged){document.getElementById('chatLog').textContent='Sign in or create an account to start chatting with FINOX AI.';}
+ else document.getElementById('chatLog').textContent='You are signed in. Ask FINOX AI a finance question.';
+}
+function openAuth(mode){authMode=mode;document.getElementById('authTitle').textContent=mode==='signup'?'Create your account':'Log in';document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Log in';document.getElementById('authMessage').textContent='';document.getElementById('authDialog').classList.remove('hidden');document.getElementById('authDialog').style.display='grid';}
+function closeAuth(){document.getElementById('authDialog').classList.add('hidden');document.getElementById('authDialog').style.display='none';}
+async function submitAuth(){
+ if(!sb){document.getElementById('authMessage').textContent='Authentication is still loading. Try again.';return;}
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ const out=document.getElementById('authMessage');out.textContent='Please wait…';
+ const result=authMode==='signup'?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+ if(result.error){out.textContent=result.error.message;return;}
+ if(authMode==='signup'&&!result.data.session){out.textContent='Check your email to confirm your account, then log in.';return;}
+ out.textContent='Success';closeAuth();
+}
+async function logout(){if(sb)await sb.auth.signOut();chatHistory=[];}
+async function sendMessage(){
+ const input=document.getElementById('chatInput'),out=document.getElementById('chatLog'),err=document.getElementById('chatError'),btn=document.getElementById('sendChat');
+ const message=input.value.trim();err.textContent='';
+ if(!sb){err.textContent='Authentication is loading.';return;}
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){err.textContent='Please log in to use FINOX AI.';openAuth('login');return;}
+ if(!message)return;
+ btn.disabled=true;input.value='';out.textContent+='\n\nYou: '+message+'\nFINOX AI: Thinking…';
+ try{
+  const {data,error}=await sb.functions.invoke('finox-chat',{body:{message,history:chatHistory}});
+  if(error)throw error;
+  if(data.error)throw new Error(data.error);
+  chatHistory.push({role:'user',content:message},{role:'assistant',content:data.answer});
+  out.textContent='You: '+chatHistory.map(m=>(m.role==='user'?'You: ':'FINOX AI: ')+m.content).join('\n\n');
+ }catch(e){err.textContent=e.message||'Could not reach FINOX AI. Please try again.';out.textContent=out.textContent.replace('FINOX AI: Thinking…','FINOX AI: Not available right now.');}
+ finally{btn.disabled=false;}
+}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+initAuth();
 calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
 </script>
 </body></html>
