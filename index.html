@@ -92,6 +92,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @keyframes introLoad{from{transform:translateX(-110%)}to{transform:translateX(245%)}}
 @keyframes orbitSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.sarox-intro,.sarox-intro *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Calm ambient sound control */
+.ambient-player{position:fixed;right:22px;bottom:20px;z-index:1200;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #42627b99;border-radius:16px;background:#0b1b2beF;box-shadow:0 12px 38px #0007;backdrop-filter:blur(18px);color:#eaf7ff}
+.ambient-toggle{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:inherit;font:700 12px inherit;cursor:pointer}
+.ambient-disc{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#55e0ae1c;color:#75f4c5;font-size:16px}
+.ambient-player.is-playing .ambient-disc{animation:ambientTurn 9s linear infinite;box-shadow:0 0 18px #55e0ae35}
+.ambient-volume{width:76px;accent-color:#62f5bd;cursor:pointer}
+@keyframes ambientTurn{to{transform:rotate(360deg)}}
+@media(max-width:480px){.ambient-player{right:12px;bottom:12px;padding:8px 10px}.ambient-volume{width:58px}}
 </style>
 </head>
 <body>
@@ -425,6 +434,48 @@ calcEMI();calcCompound();calcSIP();calcSimple();calcGoal();
  const skip=document.getElementById('introSkip');
  if(skip)skip.addEventListener('click',closeIntro);
  window.setTimeout(closeIntro,5000);
+})();
+</script>
+
+<div class="ambient-player" id="ambientPlayer">
+ <button class="ambient-toggle" id="ambientToggle" type="button" aria-pressed="false" aria-label="Play calm background music">
+  <span class="ambient-disc" aria-hidden="true">♫</span><span id="ambientLabel">Play calm music</span>
+ </button>
+ <input class="ambient-volume" id="ambientVolume" type="range" min="0" max="0.18" step="0.01" value="0.07" aria-label="Music volume" title="Music volume">
+</div>
+
+<script>
+/* Original, softly evolving ambient tones generated locally with Web Audio. */
+(function(){
+ const button=document.getElementById('ambientToggle'),label=document.getElementById('ambientLabel');
+ const player=document.getElementById('ambientPlayer'),volume=document.getElementById('ambientVolume');
+ if(!button||!window.AudioContext&&!window.webkitAudioContext)return;
+ let ctx=null,master=null,voices=[],playing=false,changeTimer=null,chordIndex=0;
+ const chords=[[220,261.63,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]];
+ function setChord(){
+  if(!ctx||!playing)return;
+  const chord=chords[chordIndex++%chords.length];
+  voices.forEach((voice,i)=>{voice.frequency.cancelScheduledValues(ctx.currentTime);voice.frequency.setTargetAtTime(chord[i],ctx.currentTime,3.2);});
+ }
+ async function start(){
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  ctx=ctx||new Audio();
+  if(ctx.state==='suspended')await ctx.resume();
+  if(!master){
+   master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+   voices=[0,1,2].map((i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=chords[0][i];gain.gain.value=[.34,.23,.16][i];osc.connect(gain);gain.connect(master);osc.start();return osc;});
+  }
+  playing=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(Number(volume.value),ctx.currentTime,2.5);
+  player.classList.add('is-playing');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Pause calm background music');label.textContent='Calm music on';
+  setChord();clearInterval(changeTimer);changeTimer=setInterval(setChord,11000);
+ }
+ function stop(){
+  playing=false;clearInterval(changeTimer);
+  if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,1.2);}
+  player.classList.remove('is-playing');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Play calm background music');label.textContent='Play calm music';
+ }
+ button.addEventListener('click',()=>{if(playing)stop();else start().catch(()=>{label.textContent='Audio unavailable';});});
+ volume.addEventListener('input',()=>{if(master&&ctx&&playing)master.gain.setTargetAtTime(Number(volume.value),ctx.currentTime,.15);});
 })();
 </script>
 </body></html>
