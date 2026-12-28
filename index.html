@@ -63,7 +63,7 @@ let sb=null,authMode='login',chatHistory=[],activeThreadId=null,activeUserId=nul
 async function initAuth(){
   try{
     const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.105.0');
-    sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{experimental:{passkey:true}}});
+    sb=createClient(SUPABASE_URL,SUPABASE_KEY);
     const {data:{session}}=await sb.auth.getSession(); updateAccount(session);
     sb.auth.onAuthStateChange((event,session)=>{updateAccount(session);if(event==='PASSWORD_RECOVERY'){openAuth('reset');document.getElementById('authMessage').textContent='Choose a new password for your account.';}});
   }catch(e){document.getElementById('authMessage').textContent='Authentication could not initialize.';}
