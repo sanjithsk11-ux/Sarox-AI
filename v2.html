@@ -60,7 +60,7 @@ async function boot(){
  $("backBtn").onclick=()=>location.href="./";$("goV1").onclick=()=>location.href="./";
  try{
   $("authStatus").textContent="LOADING SECURE LOGIN LIBRARY…";
-  const mod=await withTimeout(import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"),12000,"Secure login library is taking too long to load. Check your connection, then reload.");
+  const mod=await withTimeout(import("https://esm.sh/@supabase/supabase-js@2.105.0"),12000,"Secure login library is taking too long to load. Check your connection, then reload.");
   sb=mod.createClient(SUPABASE_URL,SUPABASE_KEY);
   $("authStatus").textContent="VERIFYING SAROXAI OWNER SESSION…";
   await withTimeout(secureCall({action:"owner_check"}),15000,"Owner verification timed out. Reload V2 and try again.");
