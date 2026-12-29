@@ -15,6 +15,15 @@
 <nav class="nav"><a class="brand" href="./">SAROX <b>BUSINESS</b></a><a href="./">← Back to SAROX</a></nav>
 <header class="hero"><div class="eyebrow">THE SAROX CREATOR ECONOMY</div><h1>Turn ideas into<br><span>real earnings.</span></h1><p class="lead">One home for SAROX AI memberships, Bill X invoice tools and custom AI services. Start with a useful free tool, then offer clear paid upgrades.</p></header>
 
+<section class="section" id="advertising"><h2>4. Advertising revenue</h2><p class="sub">Reserved sponsor placements for approved advertising partners. Ads will appear only after your publisher account and ad-unit IDs are verified.</p>
+<div class="card" style="text-align:center;border-style:dashed;background:#1a1018">
+<div class="tag">SPONSORED PLACEMENT</div>
+<div style="min-height:110px;display:grid;place-items:center;margin-top:10px">
+<div><strong style="font-size:19px">SAROX advertising space</strong><p class="muted">Ad network setup pending · No paid ad is being served yet</p></div>
+</div>
+</div>
+<div class="note"><b>About the 15-minute request:</b> We should not automatically reload Google AdSense ads on a timer. Google's AdSense policy prohibits refreshing a page or ad element without the visitor requesting it. We'll use normal ad placements and only add a refresh interval if a compatible ad provider explicitly permits it and the required declarations are configured.</div>
+</section>
 <section class="section" id="plans"><h2>1. SAROX AI memberships</h2><p class="sub">Suggested launch pricing in Indian rupees. These are draft prices, not active subscriptions.</p>
 <div class="grid">
 <article class="card"><span class="tag">START HERE</span><h3>Free</h3><div class="price">₹0 <small>/ month</small></div><ul><li>Basic AI chat allowance</li><li>Starter tools</li><li>Community access</li></ul><button class="ghost" disabled>Included</button></article>
@@ -57,7 +66,7 @@
 </div>
 </section>
 <section class="section"><h2>Launch checklist</h2><div class="card"><p>Before taking real payments:</p><ol><li>Open a Razorpay account and complete business verification.</li><li>Set up Razorpay keys as server-side secrets in Supabase — never put the secret key in this website.</li><li>Create an orders/subscriptions table and a secure Edge Function for order creation.</li><li>Verify Razorpay signatures and webhooks on the server.</li><li>Enforce Free / Plus / Pro limits in the AI backend, not just by hiding buttons.</li><li>Publish refund, privacy, terms, support and contact details.</li></ol><p class="muted">Do not advertise “unlimited AI” unless you can safely fund and enforce it. Set fair usage limits so API costs do not exceed revenue.</p></div></section>
-<footer class="footer">SAROX Business · Draft launch page · Prices and services are proposals. No payment processing is enabled yet.</footer>
+<footer class="footer">SAROX Business · Draft launch page · Ads and payments are not active until provider approval and secure integration.</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);let rows=[{desc:'Service / product',qty:1,rate:0}];
