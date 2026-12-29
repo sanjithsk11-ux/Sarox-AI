@@ -33,15 +33,16 @@
 <footer class="footer">SAROX V2 · Private owner workspace · Defensive security only. Recon results are public DNS data; static code and log analysis run in your browser.</footer>
 </div>
 <script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.105.0";
 const SUPABASE_URL="https://plehpypewghlkzwjscdc.supabase.co";
 const SUPABASE_KEY="sb_publishable_nbp6RR69f1EuJFLiUcX7hg_TwR1aZLY";
-const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+let sb=null;
+function withTimeout(promise,ms,message){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]).finally(()=>clearTimeout(timer));}
 const $=id=>document.getElementById(id);
 const reportItems=[];
 function showDenied(message){$("loading").classList.add("hidden");$("app").classList.add("hidden");$("denied").classList.remove("hidden");$("deniedText").textContent=message;}
 async function secureCall(payload){
- const {data:{session}}=await sb.auth.getSession();
+ if(!sb)throw new Error("SAROX login service has not finished loading.");
+ const {data:{session}}=await withTimeout(sb.auth.getSession(),10000,"Login check timed out. Check your connection and reload V2.");
  if(!session)throw new Error("Sign in to SAROX V1 as SAROXAI first.");
  const response=await fetch(SUPABASE_URL+"/functions/v1/sarox-security-v2",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});
  const data=await response.json().catch(()=>({error:"Security service returned an invalid response."}));
@@ -57,8 +58,14 @@ function addFinding(target,level,title,detail){
 function updateReport(){const text=reportItems.length?reportItems.map((x,i)=>`${i+1}. [${x.level}] ${x.title}\n${x.detail}`).join("\n\n"):"No findings yet. Run a tool to build your report."; $("reportPreview").textContent=text;}
 async function boot(){
  $("backBtn").onclick=()=>location.href="./";$("goV1").onclick=()=>location.href="./";
- try{await secureCall({action:"owner_check"});$("loading").classList.add("hidden");$("app").classList.remove("hidden");}
- catch(e){showDenied(e.message);}
+ try{
+  $("authStatus").textContent="LOADING SECURE LOGIN LIBRARY…";
+  const mod=await withTimeout(import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"),12000,"Secure login library is taking too long to load. Check your connection, then reload.");
+  sb=mod.createClient(SUPABASE_URL,SUPABASE_KEY);
+  $("authStatus").textContent="VERIFYING SAROXAI OWNER SESSION…";
+  await withTimeout(secureCall({action:"owner_check"}),15000,"Owner verification timed out. Reload V2 and try again.");
+  $("loading").classList.add("hidden");$("app").classList.remove("hidden");
+ }catch(e){showDenied(e.message||"Could not verify your SAROXAI session.");}
 }
 $("reconBtn").onclick=async()=>{
  const out=$("dnsOut");out.textContent="Querying public DNS records…";$("reconBtn").disabled=true;
