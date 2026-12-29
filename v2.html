@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10070c">
+<meta name="robots" content="noindex,nofollow">
+<title>SAROX V2 — Private Security Core</title>
+<style>
+:root{color-scheme:dark;--bg:#09060a;--panel:#160c12;--panel2:#211019;--line:#542432;--red:#ff405c;--red2:#a30f31;--ink:#fff4f5;--muted:#bd9da5;--green:#7ff0c0;--amber:#ffc77d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#64132966,transparent 43%),radial-gradient(ellipse at 100% 70%,#35102055,transparent 35%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1200px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff17}.brand{display:flex;gap:12px;align-items:center;font-weight:950;letter-spacing:2px}.sigil{width:42px;height:42px;border:1px solid #ff6478;border-radius:13px;display:grid;place-items:center;color:#ff6478;box-shadow:0 0 28px #ff405c35;font-size:21px}.muted{color:var(--muted)}.pill{border:1px solid #a82b46;background:#3a101d;color:#ff9bab;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;letter-spacing:1px}.hero{padding:46px 0 28px}.eyebrow{color:#ff7185;font-size:11px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(38px,6vw,68px);letter-spacing:-3px;line-height:1;margin:12px 0}.hero h1 span{color:var(--red)}.hero p{max-width:760px;color:var(--muted);font-size:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:40px}.card{background:linear-gradient(145deg,#1c0d15,#100910);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 18px 60px #0005}.wide{grid-column:1/-1}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.card h2{font-size:19px;margin:0}.num{color:#ff7d91;font-size:11px;font-weight:900;letter-spacing:2px}.desc{font-size:13px;color:var(--muted);margin:4px 0 16px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;color:#d9b8c1;font-weight:750}.field input,.field textarea{width:100%;background:#09070b;border:1px solid #633044;border-radius:11px;color:var(--ink);padding:12px;outline:none}.field textarea{min-height:180px;resize:vertical;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.field input:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff405c22}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #9f263f;border-radius:11px;background:linear-gradient(120deg,#ed294b,#9d1431);color:white;padding:11px 15px;font-weight:850;box-shadow:0 8px 24px #c51e4125;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.ghost{background:#24111a;border-color:#663044;color:#f5dce2;box-shadow:none}.output{margin-top:14px;padding:13px;border:1px solid #542b39;border-radius:12px;background:#0d080d;min-height:58px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,Consolas,monospace;color:#f0dce1}.output.good{border-color:#27634d;color:#b8f8d9}.output.warn{border-color:#8c6533;color:#ffe0a9}.findings{display:grid;gap:9px;margin-top:13px}.finding{padding:12px;border:1px solid #4c2a36;border-radius:11px;background:#100910}.finding strong{display:block;font-size:13px}.finding small{display:block;color:var(--muted);margin-top:4px}.sev{display:inline-block;margin-right:7px;font-size:10px;font-weight:900;letter-spacing:1px}.high{color:#ff697d}.medium{color:#ffc77d}.low{color:#83d8ff}.info{color:#90e6bd}.locked{max-width:580px;margin:12vh auto;padding:30px;text-align:center}.locked h1{font-size:32px}.status{font-size:12px;color:var(--muted)}.footer{border-top:1px solid #ffffff16;padding:18px 0 35px;color:var(--muted);font-size:12px}.hidden{display:none!important}.record{padding:10px;border-bottom:1px solid #ffffff12}.record b{color:#ff9baa}.record small{display:block;color:var(--muted);overflow-wrap:anywhere}@media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.hero{padding-top:32px}.hero h1{letter-spacing:-2px}.top{align-items:flex-start}.pill{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="./"><span class="sigil">S</span><span>SAROX <span style="color:var(--red)">V2</span></span></a><div class="actions"><span class="pill">OWNER ACCESS · SAROXAI</span><button class="btn ghost" id="backBtn">V1 HOME</button></div></header>
+<main id="loading" class="locked"><div class="sigil" style="margin:auto">⌁</div><h1>Opening private core</h1><p class="muted">Verifying your SAROX account and owner permissions…</p><div class="status" id="authStatus">SECURE SESSION CHECK</div></main>
+<main id="denied" class="locked hidden"><div class="sigil" style="margin:auto">×</div><h1>Access restricted</h1><p class="muted" id="deniedText">SAROX V2 is private. Sign in to your SAROXAI account in V1, then open V2 again.</p><div class="actions" style="justify-content:center"><button class="btn" id="goV1">OPEN SAROX V1</button></div></main>
+<main id="app" class="hidden">
+<section class="hero"><div class="eyebrow">PRIVATE SECURITY INTELLIGENCE · V2.0</div><h1>THE <span>SECURITY</span><br>CORE.</h1><p>Owner-locked tools for defensive security work: passive domain intelligence, source-code review, network-log analysis and exportable findings. Every scan is designed for systems you own or are authorised to assess.</p><div class="actions"><span class="pill">OWNER VERIFIED</span><span class="pill">PASSIVE RECON</span><span class="pill">DEFENSIVE MODE</span></div></section>
+<section class="grid">
+<article class="card"><div class="cardhead"><h2>Passive Domain Recon</h2><span class="num">01 / RECON</span></div><p class="desc">Look up public DNS records only. No port scanning, exploitation or website probing.</p><div class="field"><label for="domain">Your domain</label><input id="domain" placeholder="example.com" autocomplete="url"></div><div class="actions"><button class="btn" id="reconBtn">RUN DNS INTELLIGENCE</button></div><div class="output" id="dnsOut">Waiting for a domain…</div></article>
+<article class="card"><div class="cardhead"><h2>Security Posture Guide</h2><span class="num">02 / HARDEN</span></div><p class="desc">A practical checklist for strengthening your public-facing website and account security.</p><div class="findings">
+<div class="finding"><strong><span class="sev info">01</span>HTTPS and HSTS</strong><small>Serve all pages over HTTPS and configure Strict-Transport-Security after confirming every subdomain supports HTTPS.</small></div>
+<div class="finding"><strong><span class="sev info">02</span>Content Security Policy</strong><small>Define trusted script, style, image and connection sources. Avoid unsafe-inline where practical.</small></div>
+<div class="finding"><strong><span class="sev info">03</span>Authentication</strong><small>Use strong unique passwords, MFA, short-lived sessions and server-side authorisation checks.</small></div>
+<div class="finding"><strong><span class="sev info">04</span>Data protection</strong><small>Keep service-role keys and provider secrets on the server. Apply RLS to every exposed user-data table.</small></div>
+</div></article>
+<article class="card"><div class="cardhead"><h2>Code Sentinel</h2><span class="num">03 / STATIC AUDIT</span></div><p class="desc">Review pasted code for common risky patterns. This is a heuristic review, not a proof of exploitability.</p><div class="field"><label for="codeInput">Paste code or configuration</label><textarea id="codeInput" spellcheck="false" placeholder="Paste JavaScript, SQL, HTML, configuration or server code…"></textarea></div><div class="actions"><button class="btn" id="codeBtn">ANALYSE SOURCE</button><button class="btn ghost" id="clearCode">CLEAR</button></div><div id="codeOut" class="output">No source analysed yet.</div><div id="codeFindings" class="findings"></div></article>
+<article class="card"><div class="cardhead"><h2>Network Watch</h2><span class="num">04 / LOG REVIEW</span></div><p class="desc">Paste server, firewall or access logs. SAROX highlights suspicious indicators locally in this browser.</p><div class="field"><label for="logInput">Log text</label><textarea id="logInput" spellcheck="false" placeholder="Paste relevant log lines. Remove passwords, tokens, IPs or personal data you do not want to share."></textarea></div><div class="actions"><button class="btn" id="logBtn">ANALYSE LOGS</button><button class="btn ghost" id="clearLogs">CLEAR</button></div><div id="logOut" class="output">No logs analysed yet.</div><div id="logFindings" class="findings"></div></article>
+<article class="card wide"><div class="cardhead"><h2>Security Report</h2><span class="num">05 / REPORT</span></div><p class="desc">Combine findings from the tools above and export a local text report.</p><div class="output" id="reportPreview">Your findings will appear here.</div><div class="actions" style="margin-top:12px"><button class="btn" id="exportBtn">EXPORT REPORT</button><button class="btn ghost" id="copyBtn">COPY REPORT</button></div></article>
+</section>
+</main>
+<footer class="footer">SAROX V2 · Private owner workspace · Defensive security only. Recon results are public DNS data; static code and log analysis run in your browser.</footer>
+</div>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.105.0";
+const SUPABASE_URL="https://plehpypewghlkzwjscdc.supabase.co";
+const SUPABASE_KEY="sb_publishable_nbp6RR69f1EuJFLiUcX7hg_TwR1aZLY";
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const reportItems=[];
+function showDenied(message){$("loading").classList.add("hidden");$("app").classList.add("hidden");$("denied").classList.remove("hidden");$("deniedText").textContent=message;}
+async function secureCall(payload){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session)throw new Error("Sign in to SAROX V1 as SAROXAI first.");
+ const response=await fetch(SUPABASE_URL+"/functions/v1/sarox-security-v2",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});
+ const data=await response.json().catch(()=>({error:"Security service returned an invalid response."}));
+ if(!response.ok)throw new Error(data.error||"Security request failed.");
+ return data;
+}
+function addFinding(target,level,title,detail){
+ const item=document.createElement("div");item.className="finding";
+ const strong=document.createElement("strong"),sev=document.createElement("span");sev.className="sev "+level.toLowerCase();sev.textContent=level.toUpperCase();strong.append(sev,document.createTextNode(title));
+ const small=document.createElement("small");small.textContent=detail;item.append(strong,small);target.append(item);
+ reportItems.push({level,title,detail,source:target.id});
+}
+function updateReport(){const text=reportItems.length?reportItems.map((x,i)=>`${i+1}. [${x.level}] ${x.title}\n${x.detail}`).join("\n\n"):"No findings yet. Run a tool to build your report."; $("reportPreview").textContent=text;}
+async function boot(){
+ $("backBtn").onclick=()=>location.href="./";$("goV1").onclick=()=>location.href="./";
+ try{await secureCall({action:"owner_check"});$("loading").classList.add("hidden");$("app").classList.remove("hidden");}
+ catch(e){showDenied(e.message);}
+}
+$("reconBtn").onclick=async()=>{
+ const out=$("dnsOut");out.textContent="Querying public DNS records…";$("reconBtn").disabled=true;
+ try{
+  const data=await secureCall({action:"dns_recon",domain:$("domain").value});
+  out.replaceChildren();const head=document.createElement("div");head.textContent=`PASSIVE DNS · ${data.domain} · ${new Date(data.checkedAt).toLocaleString()}`;out.append(head);
+  for(const [type,records] of Object.entries(data.records)){const group=document.createElement("div");group.className="record";const b=document.createElement("b");b.textContent=type;group.append(b);if(!records.length){const small=document.createElement("small");small.textContent="No records returned";group.append(small);}for(const rec of records){const small=document.createElement("small");small.textContent=String(rec.value??"")+" · TTL "+String(rec.ttl??"?");group.append(small);}out.append(group);}
+  if(data.errors.length){const warn=document.createElement("div");warn.textContent=data.errors.join(", ");out.append(warn);}
+  reportItems.push({level:"INFO",title:"Passive DNS lookup: "+data.domain,detail:JSON.stringify(data.records),source:"DNS Recon"});updateReport();
+ }catch(e){out.textContent=e.message;out.className="output warn";}finally{$("reconBtn").disabled=false;}
+};
+const codeRules=[
+ {re:/\beval\s*\(/i,level:"HIGH",title:"Dynamic code execution",detail:"eval() executes generated strings. Replace it with explicit parsing or safe function dispatch."},
+ {re:/new\s+Function\s*\(/i,level:"HIGH",title:"Dynamic Function constructor",detail:"Avoid constructing executable code from strings, especially when input may be influenced externally."},
+ {re:/innerHTML\s*=|insertAdjacentHTML\s*\(/i,level:"MEDIUM",title:"HTML injection sink",detail:"If untrusted content reaches this sink, it can create cross-site scripting. Prefer textContent or sanitise with a maintained allowlist sanitizer."},
+ {re:/document\.write\s*\(/i,level:"MEDIUM",title:"document.write usage",detail:"This API can create injection and rendering risks. Prefer DOM creation APIs."},
+ {re:/Access-Control-Allow-Origin['":\s]+\*/i,level:"MEDIUM",title:"Wildcard CORS policy",detail:"Avoid allowing every origin when authenticated or sensitive endpoints are involved."},
+ {re:/service_role|SUPABASE_SERVICE_ROLE_KEY|sk-[A-Za-z0-9_-]{16,}/i,level:"HIGH",title:"Possible secret or privileged key in source",detail:"Never ship service-role keys or provider secrets to browsers or public repositories. Rotate exposed credentials."},
+ {re:/password\s*[:=]\s*['"][^'"]{4,}['"]/i,level:"HIGH",title:"Possible hard-coded password",detail:"Move credentials into a secret manager and rotate any real secret that was committed."},
+ {re:/SELECT\s+\*\s+FROM\s+\w+/i,level:"LOW",title:"Broad SQL selection",detail:"Select only required columns and ensure queries are scoped by the authenticated user's identity."},
+ {re:/\$\{[^}]+\}.*(?:SELECT|UPDATE|DELETE|INSERT)/is,level:"HIGH",title:"Possible SQL string interpolation",detail:"Use parameterised queries; never concatenate untrusted values into SQL."},
+ {re:/\bdebug\s*[:=]\s*true|console\.log\s*\(/i,level:"LOW",title:"Debug output",detail:"Remove verbose debug output from production builds if it can expose sensitive data."}
+];
+$("codeBtn").onclick=()=>{
+ const source=$("codeInput").value,box=$("codeFindings");box.replaceChildren();if(!source.trim()){$("codeOut").textContent="Paste source code first.";return;}
+ let count=0;for(const rule of codeRules)if(rule.re.test(source)){addFinding(box,rule.level,rule.title,rule.detail);count++;}
+ $("codeOut").textContent=count?count+" potential issue(s) flagged. Review context manually; matches can be false positives.":"No configured risky patterns matched. This is not a clean bill of health.";
+ if(!count)addFinding(box,"INFO","No configured pattern matched","A heuristic scanner cannot prove code is secure. Add tests, dependency checks and manual review.");
+ updateReport();
+};
+$("clearCode").onclick=()=>{$("codeInput").value="";$("codeFindings").replaceChildren();$("codeOut").textContent="Cleared.";};
+const logRules=[
+ {re:/(?:401|403)\s+(?:GET|POST)|unauthori[sz]ed|forbidden/i,level:"MEDIUM",title:"Authentication or access-denial events",detail:"Review whether these are expected failures or repeated attempts against protected resources."},
+ {re:/\b(?:429|rate.?limit(?:ed)?)\b/i,level:"LOW",title:"Rate limiting observed",detail:"Check whether rate limits are stopping abusive or automated traffic without blocking legitimate users."},
+ {re:/\b(?:500|502|503|504)\b|internal server error/i,level:"MEDIUM",title:"Server errors",detail:"Correlate timestamps with deployments and application traces. Do not expose stack traces publicly."},
+ {re:/\.\.[\\/]|%2e%2e|%252e/i,level:"HIGH",title:"Path traversal-like input",detail:"Check canonical path handling and enforce strict directory boundaries."},
+ {re:/union(?:%20|\s)+select|or(?:%20|\s)+'?1'?'?=(?:%20|\s)*'?1/i,level:"HIGH",title:"SQL injection-like input",detail:"Review parameterisation and database logs; this text alone does not prove a successful injection."},
+ {re:/<script|javascript:/i,level:"MEDIUM",title:"Script injection-like input",detail:"Review output encoding, sanitisation and content security policy."},
+ {re:/wp-login\.php|xmlrpc\.php|\.env(?:\s|$)|/admin(?:\s|$)/i,level:"LOW",title:"Common sensitive-path probes",detail:"Confirm sensitive files are not publicly served and admin endpoints are protected."}
+];
+$("logBtn").onclick=()=>{
+ const source=$("logInput").value,box=$("logFindings");box.replaceChildren();if(!source.trim()){$("logOut").textContent="Paste logs first.";return;}
+ let count=0;for(const rule of logRules)if(rule.re.test(source)){addFinding(box,rule.level,rule.title,rule.detail);count++;}
+ $("logOut").textContent=count?count+" indicator category/categories found. Investigate with timestamps and surrounding events.":"No configured indicators matched the supplied logs.";
+ if(!count)addFinding(box,"INFO","No configured indicator matched","Log parsing is heuristic; inspect source systems and include additional indicators where relevant.");
+ updateReport();
+};
+$("clearLogs").onclick=()=>{$("logInput").value="";$("logFindings").replaceChildren();$("logOut").textContent="Cleared.";};
+function fullReport(){return "SAROX V2 — SECURITY REPORT\nGenerated: "+new Date().toISOString()+"\nOwner workspace: SAROXAI\n\n"+(reportItems.length?reportItems.map((x,i)=>`${i+1}. [${x.level}] ${x.title}\n${x.detail}`).join("\n\n"):"No findings recorded.")+"\n\nScope note: Passive DNS lookups and local heuristic analysis only. Validate findings manually. Test only systems you own or are authorised to assess.";}
+$("exportBtn").onclick=()=>{const blob=new Blob([fullReport()],{type:"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="SAROX-V2-security-report.txt";a.click();URL.revokeObjectURL(url);};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(fullReport());$("reportPreview").textContent="Report copied.\n\n"+fullReport();}catch{$("reportPreview").textContent="Clipboard unavailable. Use Export Report instead.";}}
+boot();
+</script>
+</body></html>
